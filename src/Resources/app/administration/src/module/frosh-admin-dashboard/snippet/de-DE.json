@@ -23,6 +23,7 @@
             "empty": "Keine Daten im gewählten Zeitraum.",
             "rangeLabel": "Zeitraum auswählen",
             "range": {
+                "currentYear": "Aktuelles Jahr",
                 "360Days": "Letzte 360 Tage",
                 "180Days": "Letzte 180 Tage",
                 "90Days": "Letzte 90 Tage",
