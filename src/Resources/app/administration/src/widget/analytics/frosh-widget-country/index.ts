@@ -11,7 +11,7 @@ interface CountBucket {
     count: number;
 }
 
-/** Orders per billing country. */
+/** Orders per billing country. Cancelled orders are excluded. */
 export default Shopware.Component.wrapComponentConfig({
     template,
 

@@ -2,7 +2,7 @@ import template from './frosh-widget-promotion-code.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../_common/interval';
 import type { BreakdownRow } from '../_base/frosh-analytics-breakdown';
-import { toStorageDateTime } from '../_common/order-criteria';
+import { excludeCancelledOrders, toStorageDateTime } from '../_common/order-criteria';
 
 const { Criteria } = Shopware.Data;
 
@@ -11,7 +11,7 @@ interface CountBucket {
     count: number;
 }
 
-/** Most-used promotion codes by order count. */
+/** Most-used promotion codes by order count. Cancelled orders are excluded. */
 export default Shopware.Component.wrapComponentConfig({
     template,
 
@@ -43,6 +43,8 @@ export default Shopware.Component.wrapComponentConfig({
             if (salesChannelId) {
                 criteria.addFilter(Criteria.equals('order.salesChannelId', salesChannelId));
             }
+
+            excludeCancelledOrders(criteria, 'order.stateMachineState.technicalName');
 
             criteria.addAggregation(Criteria.terms('promotionCodes', 'payload.code', 10, Criteria.sort('_count', 'DESC'), null));
 

@@ -19,7 +19,7 @@ interface CurrencyBucket {
     orderDate?: { buckets: Array<{ key: string; sumAmount?: { sum: number } }> };
 }
 
-/** Total sales over time (currency-normalised order amounts). */
+/** Total sales over time (currency-normalised order amounts, cancelled orders excluded). */
 export default Shopware.Component.wrapComponentConfig({
     template,
 

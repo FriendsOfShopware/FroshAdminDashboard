@@ -26,7 +26,8 @@ interface CountBucket {
 
 /**
  * Average order value over time = currency-normalised total per bucket divided
- * by the order count per bucket (gross variant).
+ * by the order count per bucket (gross variant). Cancelled orders are excluded
+ * from both the sum and the count.
  */
 export default Shopware.Component.wrapComponentConfig({
     template,
