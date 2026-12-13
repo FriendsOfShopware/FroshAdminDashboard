@@ -12,7 +12,7 @@ interface CountBucket {
     countAgg?: { count: number };
 }
 
-/** Number of orders over time. */
+/** Number of orders over time. Cancelled orders are excluded. */
 export default Shopware.Component.wrapComponentConfig({
     template,
 

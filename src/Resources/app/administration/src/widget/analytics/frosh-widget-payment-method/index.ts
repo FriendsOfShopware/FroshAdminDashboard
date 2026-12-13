@@ -11,7 +11,7 @@ interface CountBucket {
     count: number;
 }
 
-/** Payment method usage breakdown. */
+/** Payment method usage breakdown. Cancelled orders are excluded. */
 export default Shopware.Component.wrapComponentConfig({
     template,
 

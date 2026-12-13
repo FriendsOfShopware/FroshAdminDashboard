@@ -52,7 +52,7 @@
             "missingPrivileges": "Dir fehlen folgende Berechtigungen: { privileges }",
             "gmv": {
                 "label": "GMV",
-                "description": "Bruttowarenvolumen der letzten Abrechnungsjahre sowie der rollierenden 6 / 12 / 18 Monate.",
+                "description": "Bruttowarenvolumen der letzten Abrechnungsjahre sowie der rollierenden 6 / 12 / 18 Monate. Stornierte Bestellungen bleiben enthalten, passend zum Shopware-Umsatz.",
                 "caption": "GMV der letzten {years} Jahre und rollierende Zeiträume",
                 "columnPeriod": "Zeitraum",
                 "columnGmv": "GMV",
@@ -68,17 +68,17 @@
             },
             "totalSales": {
                 "label": "Gesamtumsatz",
-                "description": "Gesamter Bestellwert im Zeitverlauf.",
+                "description": "Gesamter Bestellwert im Zeitverlauf. Stornierte Bestellungen werden nicht mitgezählt.",
                 "seriesName": "Gesamtumsatz"
             },
             "numberOfOrder": {
                 "label": "Anzahl Bestellungen",
-                "description": "Anzahl der Bestellungen im Zeitverlauf.",
+                "description": "Anzahl der Bestellungen im Zeitverlauf. Stornierte Bestellungen werden nicht mitgezählt.",
                 "seriesName": "Bestellungen"
             },
             "averageOrderValue": {
                 "label": "Durchschnittlicher Bestellwert",
-                "description": "Durchschnittlicher Bestellwert im Zeitverlauf.",
+                "description": "Durchschnittlicher Bestellwert im Zeitverlauf. Stornierte Bestellungen werden nicht mitgezählt.",
                 "seriesName": "Ø Bestellwert"
             },
             "newCustomer": {
@@ -93,31 +93,31 @@
             },
             "bestSellingProduct": {
                 "label": "Bestseller-Produkte",
-                "description": "Top-Produkte nach verkaufter Menge."
+                "description": "Top-Produkte nach verkaufter Menge. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "manufacturer": {
                 "label": "Top-Hersteller",
-                "description": "Verkaufte Menge je Hersteller."
+                "description": "Verkaufte Menge je Hersteller. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "country": {
                 "label": "Bestellungen nach Land",
-                "description": "Anzahl Bestellungen je Rechnungsland."
+                "description": "Anzahl Bestellungen je Rechnungsland. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "paymentMethod": {
                 "label": "Zahlungsarten",
-                "description": "Nutzungsanteil der Zahlungsarten."
+                "description": "Nutzungsanteil der Zahlungsarten. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "shippingMethod": {
                 "label": "Versandarten",
-                "description": "Nutzungsanteil der Versandarten."
+                "description": "Nutzungsanteil der Versandarten. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "salesChannelSales": {
                 "label": "Umsatz nach Kanal",
-                "description": "Gesamtumsatz je Verkaufskanal."
+                "description": "Gesamtumsatz je Verkaufskanal. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "promotionCode": {
                 "label": "Top-Aktionscodes",
-                "description": "Meistgenutzte Aktionscodes nach Bestellanzahl."
+                "description": "Meistgenutzte Aktionscodes nach Bestellanzahl. Stornierte Bestellungen werden nicht mitgezählt."
             },
             "recentOrders": {
                 "label": "Neueste Bestellungen",

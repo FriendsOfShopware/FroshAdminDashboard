@@ -17,7 +17,7 @@ interface ChannelBucket {
     currencyFactorGroup?: { buckets: Array<{ key: string | number; sumAmount?: { sum: number } }> };
 }
 
-/** Sales per sales channel (currency-normalised). */
+/** Sales per sales channel (currency-normalised, cancelled orders excluded). */
 export default Shopware.Component.wrapComponentConfig({
     template,
 

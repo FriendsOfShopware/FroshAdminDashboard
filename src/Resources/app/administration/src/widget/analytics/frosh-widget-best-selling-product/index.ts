@@ -2,7 +2,7 @@ import template from './frosh-widget-best-selling-product.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../_common/interval';
 import type { BreakdownRow } from '../_base/frosh-analytics-breakdown';
-import { toStorageDateTime } from '../_common/order-criteria';
+import { excludeCancelledOrders, toStorageDateTime } from '../_common/order-criteria';
 
 const { Criteria } = Shopware.Data;
 
@@ -11,7 +11,7 @@ interface SumBucket {
     quantitySum?: { sum: number };
 }
 
-/** Best-selling products by sold quantity. */
+/** Best-selling products by sold quantity. Cancelled orders are excluded. */
 export default Shopware.Component.wrapComponentConfig({
     template,
 
@@ -43,6 +43,8 @@ export default Shopware.Component.wrapComponentConfig({
             if (salesChannelId) {
                 criteria.addFilter(Criteria.equals('order.salesChannelId', salesChannelId));
             }
+
+            excludeCancelledOrders(criteria, 'order.stateMachineState.technicalName');
 
             criteria.addAggregation(
                 Criteria.terms('products', 'productId', null, null, Criteria.sum('quantitySum', 'quantity')),

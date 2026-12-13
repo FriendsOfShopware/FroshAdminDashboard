@@ -31,12 +31,43 @@ export function toStorageDateOnly(date: Date): string {
     return date.toISOString().slice(0, 10);
 }
 
-export function baseOrderCriteria(salesChannelId?: string | null): InstanceType<typeof Criteria> {
+/** Order-state technical name Shopware uses for a cancelled order. */
+export const CANCELLED_ORDER_STATE = 'cancelled';
+
+/**
+ * Leave cancelled orders out of a sales aggregation.
+ *
+ * The filter targets the order state (`order.state`), which is a to-one
+ * association. A historical cancelled payment on an order that was later paid
+ * does not match. This is the same cut the core dashboard order-amount query
+ * makes: a cancelled order is omitted even when its payment is still paid.
+ *
+ * `stateField` is `stateMachineState.technicalName` on the order entity and
+ * `order.stateMachineState.technicalName` on line items.
+ */
+export function excludeCancelledOrders(
+    criteria: InstanceType<typeof Criteria>,
+    stateField = 'stateMachineState.technicalName',
+): InstanceType<typeof Criteria> {
+    criteria.addFilter(Criteria.not('AND', [Criteria.equals(stateField, CANCELLED_ORDER_STATE)]));
+
+    return criteria;
+}
+
+export function baseOrderCriteria(
+    salesChannelId?: string | null,
+    options?: { includeCancelled?: boolean },
+): InstanceType<typeof Criteria> {
     const criteria = new Criteria(1, 1);
     criteria.setTotalCountMode(0);
 
     if (salesChannelId) {
         criteria.addFilter(Criteria.equals('salesChannelId', salesChannelId));
+    }
+
+    // GMV follows Shopware's turnover definition and still counts cancelled orders.
+    if (!options?.includeCancelled) {
+        excludeCancelledOrders(criteria);
     }
 
     return criteria;

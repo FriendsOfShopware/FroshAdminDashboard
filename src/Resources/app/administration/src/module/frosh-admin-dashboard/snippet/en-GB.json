@@ -52,7 +52,7 @@
             "missingPrivileges": "You are missing the following permissions: { privileges }",
             "gmv": {
                 "label": "GMV",
-                "description": "Gross merchandise value of the last billing years and rolling 6 / 12 / 18 months.",
+                "description": "Gross merchandise value of the last billing years and rolling 6 / 12 / 18 months. Cancelled orders stay included, matching Shopware turnover.",
                 "caption": "GMV of the last {years} years and rolling periods",
                 "columnPeriod": "Period",
                 "columnGmv": "GMV",
@@ -68,17 +68,17 @@
             },
             "totalSales": {
                 "label": "Total sales",
-                "description": "Total order value over time.",
+                "description": "Total order value over time. Cancelled orders are not included.",
                 "seriesName": "Total sales"
             },
             "numberOfOrder": {
                 "label": "Number of orders",
-                "description": "Order count over time.",
+                "description": "Order count over time. Cancelled orders are not included.",
                 "seriesName": "Orders"
             },
             "averageOrderValue": {
                 "label": "Average order value",
-                "description": "Average order value over time.",
+                "description": "Average order value over time. Cancelled orders are not included.",
                 "seriesName": "Average order value"
             },
             "newCustomer": {
@@ -93,31 +93,31 @@
             },
             "bestSellingProduct": {
                 "label": "Best-selling products",
-                "description": "Top products by sold quantity."
+                "description": "Top products by sold quantity. Cancelled orders are not included."
             },
             "manufacturer": {
                 "label": "Top manufacturers",
-                "description": "Sold quantity per manufacturer."
+                "description": "Sold quantity per manufacturer. Cancelled orders are not included."
             },
             "country": {
                 "label": "Orders by country",
-                "description": "Order count per billing country."
+                "description": "Order count per billing country. Cancelled orders are not included."
             },
             "paymentMethod": {
                 "label": "Payment methods",
-                "description": "Payment method usage share."
+                "description": "Payment method usage share. Cancelled orders are not included."
             },
             "shippingMethod": {
                 "label": "Shipping methods",
-                "description": "Shipping method usage share."
+                "description": "Shipping method usage share. Cancelled orders are not included."
             },
             "salesChannelSales": {
                 "label": "Sales by channel",
-                "description": "Total sales per sales channel."
+                "description": "Total sales per sales channel. Cancelled orders are not included."
             },
             "promotionCode": {
                 "label": "Top promotion codes",
-                "description": "Most-used promotion codes by order count."
+                "description": "Most-used promotion codes by order count. Cancelled orders are not included."
             },
             "recentOrders": {
                 "label": "Recent orders",

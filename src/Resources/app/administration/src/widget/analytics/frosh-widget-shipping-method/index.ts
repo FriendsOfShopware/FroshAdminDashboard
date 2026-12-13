@@ -11,7 +11,7 @@ interface CountBucket {
     count: number;
 }
 
-/** Shipping method usage breakdown. */
+/** Shipping method usage breakdown. Cancelled orders are excluded. */
 export default Shopware.Component.wrapComponentConfig({
     template,
 

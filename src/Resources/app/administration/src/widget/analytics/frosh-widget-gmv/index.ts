@@ -72,6 +72,8 @@ function atNoonUtc(year: number, month: number, day: number): Date {
 /**
  * GMV table matching Shopware Commercial's TurnoverCollector: sum of live
  * `order.amount_total` (gross), currency-normalised, excluding SaaS test orders.
+ * Cancelled orders stay included, unlike the other sales widgets — Shopware's
+ * turnover definition does not reduce GMV for cancellations.
  * Shows the last `yearCount` billing years — starting on the configured
  * month/day, so non-calendar billing years work — plus rolling 6 / 12 / 18 month
  * totals.
@@ -289,7 +291,9 @@ export default Shopware.Component.wrapComponentConfig({
                 const periods = this.periods;
                 const fromDate = this.rangeStart();
                 const toDate = new Date();
-                const criteria = excludeSaasTestOrders(baseOrderCriteria(this.salesChannelId));
+                const criteria = excludeSaasTestOrders(
+                    baseOrderCriteria(this.salesChannelId, { includeCancelled: true }),
+                );
                 criteria
                     .addFilter(dateRangeFilter(fromDate, toDate))
                     .addAggregation(
