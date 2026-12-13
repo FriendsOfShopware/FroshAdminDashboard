@@ -23,6 +23,7 @@
             "empty": "No data for the selected range.",
             "rangeLabel": "Select time range",
             "range": {
+                "currentYear": "Current year",
                 "360Days": "Last 360 days",
                 "180Days": "Last 180 days",
                 "90Days": "Last 90 days",

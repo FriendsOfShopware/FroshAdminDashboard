@@ -2,7 +2,12 @@ import './frosh-analytics-breakdown.scss';
 import template from './frosh-analytics-breakdown.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../../_common/interval';
-import { intervalFromDates } from '../../_common/interval';
+import {
+    DEFAULT_RANGE,
+    availableRangeLabels,
+    rangeDates,
+    resolveRange,
+} from '../../_common/ranges';
 
 export interface BreakdownRow {
     id: string;
@@ -19,29 +24,6 @@ export type BreakdownFetcher = (
     interval: Interval,
     salesChannelId: string | null,
 ) => Promise<BreakdownRow[]>;
-
-interface RangeOption {
-    label: string;
-    days: number;
-}
-
-const RANGES: RangeOption[] = [
-    { label: '360Days', days: 360 },
-    { label: '180Days', days: 180 },
-    { label: '90Days', days: 90 },
-    { label: '60Days', days: 60 },
-    { label: '30Days', days: 30 },
-    { label: '14Days', days: 14 },
-    { label: '7Days', days: 7 },
-    { label: 'yesterday', days: 1 },
-];
-
-const DEFAULT_RANGE = '30Days';
-
-/** Falls back to the default when the persisted range is unknown. */
-function resolveRange(value: unknown): string {
-    return typeof value === 'string' && RANGES.some((range) => range.label === value) ? value : DEFAULT_RANGE;
-}
 
 /**
  * Reusable base for the analytics "top-N / breakdown" widgets. Renders a ranked
@@ -77,7 +59,7 @@ export default Shopware.Component.wrapComponentConfig({
 
     computed: {
         availableRanges(): string[] {
-            return RANGES.map((range) => range.label);
+            return availableRangeLabels();
         },
 
         salesChannelId(): string | null {
@@ -102,19 +84,6 @@ export default Shopware.Component.wrapComponentConfig({
             return `${Math.max(2, Math.round((row.value / this.maxValue) * 100))}%`;
         },
 
-        rangeDates(rangeLabel: string): { fromDate: Date; toDate: Date; interval: Interval } {
-            const range = RANGES.find((entry) => entry.label === resolveRange(rangeLabel)) ?? RANGES[0];
-
-            // Use the true current instant so the `lte` bound includes records
-            // created in the last few hours. (`dateWithUserTimezone()` shifts the
-            // instant by the user offset and would undercount recent data.)
-            const toDate = new Date();
-            const fromDate = new Date();
-            fromDate.setDate(fromDate.getDate() - range.days);
-
-            return { fromDate, toDate, interval: intervalFromDates(fromDate, toDate) };
-        },
-
         async load(): Promise<void> {
             if (!this.acl.can('order.viewer')) {
                 this.isLoading = false;
@@ -122,7 +91,7 @@ export default Shopware.Component.wrapComponentConfig({
             }
 
             this.isLoading = true;
-            const { fromDate, toDate, interval } = this.rangeDates(this.selectedRange);
+            const { fromDate, toDate, interval } = rangeDates(this.selectedRange);
 
             try {
                 this.rows = await this.fetcher(fromDate, toDate, interval, this.salesChannelId);
