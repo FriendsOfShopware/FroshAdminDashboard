@@ -1,0 +1,51 @@
+{
+  "base": "/bundles/froshadmindashboard/administration/",
+  "entryPoints": {
+    "frosh-admin-dashboard": {
+      "css": [],
+      "dynamic": [
+        "/bundles/froshadmindashboard/administration/assets/index-CDc2nNJj.js",
+        "/bundles/froshadmindashboard/administration/assets/index-BS2UHkNO.js",
+        "/bundles/froshadmindashboard/administration/assets/index-Vo5LQIUw.js",
+        "/bundles/froshadmindashboard/administration/assets/index-aB5pC2Kq.js",
+        "/bundles/froshadmindashboard/administration/assets/index-B6LUspAY.js",
+        "/bundles/froshadmindashboard/administration/assets/index-Bi1vgMs4.js",
+        "/bundles/froshadmindashboard/administration/assets/index-BhUA3QPT.js",
+        "/bundles/froshadmindashboard/administration/assets/index-Ck7JTIn_.js",
+        "/bundles/froshadmindashboard/administration/assets/index-1msTCa7Z.js",
+        "/bundles/froshadmindashboard/administration/assets/index-DxcGR91J.js",
+        "/bundles/froshadmindashboard/administration/assets/index-DXVkncPS.js",
+        "/bundles/froshadmindashboard/administration/assets/index-CkXQ_uAr.js",
+        "/bundles/froshadmindashboard/administration/assets/index-Dk-tJDHb.js",
+        "/bundles/froshadmindashboard/administration/assets/index-BHm7_J-e.js",
+        "/bundles/froshadmindashboard/administration/assets/index-DFBKRwav.js",
+        "/bundles/froshadmindashboard/administration/assets/index-OnP1C10v.js",
+        "/bundles/froshadmindashboard/administration/assets/index-GZcKJOHd.js",
+        "/bundles/froshadmindashboard/administration/assets/index-CgUwZXQa.js",
+        "/bundles/froshadmindashboard/administration/assets/index-CymroEkG.js",
+        "/bundles/froshadmindashboard/administration/assets/index-uYROj_o6.js",
+        "/bundles/froshadmindashboard/administration/assets/index-wwk-NLS6.js",
+        "/bundles/froshadmindashboard/administration/assets/index-CS6L3jmx.js",
+        "/bundles/froshadmindashboard/administration/assets/index-0jxij8tv.js",
+        "/bundles/froshadmindashboard/administration/assets/index-hicP9MLx.js",
+        "/bundles/froshadmindashboard/administration/assets/index-D5XeVHTu.js",
+        "/bundles/froshadmindashboard/administration/assets/index-CtvaREuw.js",
+        "/bundles/froshadmindashboard/administration/assets/index-Bg1FjLnp.js"
+      ],
+      "js": [
+        "/bundles/froshadmindashboard/administration/assets/frosh-admin-dashboard-ppEedBle.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}
