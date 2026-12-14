@@ -13,6 +13,8 @@ describe('analytics ranges', () => {
 
     it('lists currentYear ahead of the rolling day windows', () => {
         expect(availableRangeLabels()[0]).toBe('currentYear');
+        expect(availableRangeLabels()).toContain('720Days');
+        expect(availableRangeLabels()).toContain('720To360Days');
         expect(availableRangeLabels()).toContain('360Days');
         expect(availableRangeLabels()).toContain('30Days');
     });
@@ -45,5 +47,25 @@ describe('analytics ranges', () => {
 
         expect(toDate.getTime()).toBe(new Date(2026, 5, 20, 12, 0, 0).getTime());
         expect(fromDate.getTime()).toBe(new Date(2026, 4, 21, 12, 0, 0).getTime());
+    });
+
+    it('supports a 720-day rolling window', () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date(2026, 5, 20, 12, 0, 0));
+
+        const { fromDate, toDate } = rangeDates('720Days');
+
+        expect(toDate.getTime()).toBe(new Date(2026, 5, 20, 12, 0, 0).getTime());
+        expect(fromDate.getTime()).toBe(new Date(2024, 5, 30, 12, 0, 0).getTime());
+    });
+
+    it('supports the range from 720 to 360 days ago', () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date(2026, 5, 20, 12, 0, 0));
+
+        const { fromDate, toDate } = rangeDates('720To360Days');
+
+        expect(fromDate.getTime()).toBe(new Date(2024, 5, 30, 12, 0, 0).getTime());
+        expect(toDate.getTime()).toBe(new Date(2025, 5, 25, 12, 0, 0).getTime());
     });
 });

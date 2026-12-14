@@ -7,12 +7,16 @@ import { intervalFromDates } from './interval';
 
 export interface RangeOption {
     label: string;
-    /** Rolling window length in days. Omitted for calendar ranges such as currentYear. */
+    /** Start offset in days before now. Omitted for calendar ranges such as currentYear. */
     days?: number;
+    /** End offset in days before now; defaults to now. */
+    endDays?: number;
 }
 
 export const RANGES: RangeOption[] = [
     { label: 'currentYear' },
+    { label: '720Days', days: 720 },
+    { label: '720To360Days', days: 720, endDays: 360 },
     { label: '360Days', days: 360 },
     { label: '180Days', days: 180 },
     { label: '90Days', days: 90 },
@@ -49,6 +53,9 @@ export function rangeDates(rangeLabel: string): { fromDate: Date; toDate: Date; 
     } else {
         fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - (range.days ?? 0));
+        if (range.endDays) {
+            toDate.setDate(toDate.getDate() - range.endDays);
+        }
     }
 
     return { fromDate, toDate, interval: intervalFromDates(fromDate, toDate) };
