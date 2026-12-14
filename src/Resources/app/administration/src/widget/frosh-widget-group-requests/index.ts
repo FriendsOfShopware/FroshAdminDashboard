@@ -30,7 +30,11 @@ export default Shopware.Component.wrapComponentConfig({
         },
     },
 
-    data(): { customers: unknown[]; isLoading: boolean; processingIds: string[] } {
+    data(): {
+        customers: unknown[];
+        isLoading: boolean;
+        processingIds: string[];
+    } {
         return {
             customers: [],
             isLoading: true,
@@ -55,14 +59,18 @@ export default Shopware.Component.wrapComponentConfig({
             const criteria = new Criteria(1, this.limit);
 
             // Only customers with a pending group request.
-            criteria.addFilter(Criteria.not('AND', [Criteria.equals('requestedGroupId', null)]));
+            criteria.addFilter(
+                Criteria.not('AND', [Criteria.equals('requestedGroupId', null)])
+            );
             criteria.addSorting(Criteria.sort('createdAt', 'DESC'));
             criteria.addAssociation('requestedGroup');
             criteria.addAssociation('group');
             criteria.addAssociation('salesChannel');
 
             if (this.salesChannelId) {
-                criteria.addFilter(Criteria.equals('salesChannelId', this.salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('salesChannelId', this.salesChannelId)
+                );
             }
 
             return criteria;
@@ -70,9 +78,22 @@ export default Shopware.Component.wrapComponentConfig({
 
         columns(): Array<{ property: string; label: string }> {
             return [
-                { property: 'firstName', label: this.$tc('sw-customer.list.columnName') },
-                { property: 'group.name', label: this.$tc('frosh-admin-dashboard.widget.groupRequests.columnCurrentGroup') },
-                { property: 'requestedGroup.name', label: this.$tc('frosh-admin-dashboard.widget.groupRequests.columnRequestedGroup') },
+                {
+                    property: 'firstName',
+                    label: this.$tc('sw-customer.list.columnName'),
+                },
+                {
+                    property: 'group.name',
+                    label: this.$tc(
+                        'frosh-admin-dashboard.widget.groupRequests.columnCurrentGroup'
+                    ),
+                },
+                {
+                    property: 'requestedGroup.name',
+                    label: this.$tc(
+                        'frosh-admin-dashboard.widget.groupRequests.columnRequestedGroup'
+                    ),
+                },
                 { property: 'actions', label: '' },
             ];
         },
@@ -96,7 +117,10 @@ export default Shopware.Component.wrapComponentConfig({
 
             this.isLoading = true;
             try {
-                this.customers = await this.customerRepository.search(this.customerCriteria, Shopware.Context.api);
+                this.customers = await this.customerRepository.search(
+                    this.customerCriteria,
+                    Shopware.Context.api
+                );
             } finally {
                 this.isLoading = false;
             }
@@ -114,28 +138,44 @@ export default Shopware.Component.wrapComponentConfig({
             await this.handleDecision(customerId, 'decline');
         },
 
-        async handleDecision(customerId: string, decision: 'accept' | 'decline'): Promise<void> {
-            if (!this.acl.can('customer.editor') || this.isProcessing(customerId)) {
+        async handleDecision(
+            customerId: string,
+            decision: 'accept' | 'decline'
+        ): Promise<void> {
+            if (
+                !this.acl.can('customer.editor') ||
+                this.isProcessing(customerId)
+            ) {
                 return;
             }
 
             this.processingIds.push(customerId);
             try {
                 if (decision === 'accept') {
-                    await this.customerGroupRegistrationService.accept(customerId);
+                    await this.customerGroupRegistrationService.accept(
+                        customerId
+                    );
                 } else {
-                    await this.customerGroupRegistrationService.decline(customerId);
+                    await this.customerGroupRegistrationService.decline(
+                        customerId
+                    );
                 }
                 this.createNotificationSuccess({
-                    message: this.$tc(`frosh-admin-dashboard.widget.groupRequests.${decision}Success`),
+                    message: this.$tc(
+                        `frosh-admin-dashboard.widget.groupRequests.${decision}Success`
+                    ),
                 });
                 await this.loadRequests();
             } catch {
                 this.createNotificationError({
-                    message: this.$tc('frosh-admin-dashboard.widget.groupRequests.error'),
+                    message: this.$tc(
+                        'frosh-admin-dashboard.widget.groupRequests.error'
+                    ),
                 });
             } finally {
-                this.processingIds = this.processingIds.filter((id) => id !== customerId);
+                this.processingIds = this.processingIds.filter(
+                    (id) => id !== customerId
+                );
             }
         },
     },

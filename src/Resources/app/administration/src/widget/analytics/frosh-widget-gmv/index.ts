@@ -24,7 +24,9 @@ const ROLLING_MONTHS = [6, 12, 18] as const;
 
 interface CurrencyBucket {
     key: string | number;
-    orderDate?: { buckets: Array<{ key: string; sumAmount?: { sum: number } }> };
+    orderDate?: {
+        buckets: Array<{ key: string; sumAmount?: { sum: number } }>;
+    };
 }
 
 interface GmvRow {
@@ -50,8 +52,14 @@ interface GmvSettings {
 }
 
 /** Clamp a setting to an integer range, falling back for empty / non-numeric values. */
-function intSetting(raw: unknown, fallback: number, min: number, max: number): number {
-    const value = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
+function intSetting(
+    raw: unknown,
+    fallback: number,
+    min: number,
+    max: number
+): number {
+    const value =
+        raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
 
     if (!Number.isFinite(value)) {
         return fallback;
@@ -66,7 +74,16 @@ function daysInMonth(year: number, month: number): number {
 
 /** UTC noon so day arithmetic stays DST- and timezone-safe. Short months clamp the day. */
 function atNoonUtc(year: number, month: number, day: number): Date {
-    return new Date(Date.UTC(year, month - 1, Math.min(day, daysInMonth(year, month)), 12, 0, 0));
+    return new Date(
+        Date.UTC(
+            year,
+            month - 1,
+            Math.min(day, daysInMonth(year, month)),
+            12,
+            0,
+            0
+        )
+    );
 }
 
 /**
@@ -113,15 +130,30 @@ export default Shopware.Component.wrapComponentConfig({
 
         /** How many billing years the table lists. */
         yearCount(): number {
-            return intSetting(this.settings.yearCount, DEFAULT_YEAR_COUNT, MIN_YEAR_COUNT, MAX_YEAR_COUNT);
+            return intSetting(
+                this.settings.yearCount,
+                DEFAULT_YEAR_COUNT,
+                MIN_YEAR_COUNT,
+                MAX_YEAR_COUNT
+            );
         },
 
         startMonth(): number {
-            return intSetting(this.settings.billingYearStartMonth, DEFAULT_START_MONTH, 1, 12);
+            return intSetting(
+                this.settings.billingYearStartMonth,
+                DEFAULT_START_MONTH,
+                1,
+                12
+            );
         },
 
         startDay(): number {
-            return intSetting(this.settings.billingYearStartDay, DEFAULT_START_DAY, 1, 31);
+            return intSetting(
+                this.settings.billingYearStartDay,
+                DEFAULT_START_DAY,
+                1,
+                31
+            );
         },
 
         /** A year starting on 1 January is a plain calendar year and is labelled as one. */
@@ -136,9 +168,15 @@ export default Shopware.Component.wrapComponentConfig({
          */
         periods(): Period[] {
             const today = new Date();
-            const thisYearsStart = atNoonUtc(today.getFullYear(), this.startMonth, this.startDay);
+            const thisYearsStart = atNoonUtc(
+                today.getFullYear(),
+                this.startMonth,
+                this.startDay
+            );
             const currentStartYear =
-                today.getTime() >= thisYearsStart.getTime() ? today.getFullYear() : today.getFullYear() - 1;
+                today.getTime() >= thisYearsStart.getTime()
+                    ? today.getFullYear()
+                    : today.getFullYear() - 1;
 
             return Array.from({ length: this.yearCount }, (_, index) => {
                 const startYear = currentStartYear - index;
@@ -146,7 +184,11 @@ export default Shopware.Component.wrapComponentConfig({
                 return {
                     startYear,
                     start: atNoonUtc(startYear, this.startMonth, this.startDay),
-                    end: atNoonUtc(startYear + 1, this.startMonth, this.startDay),
+                    end: atNoonUtc(
+                        startYear + 1,
+                        this.startMonth,
+                        this.startDay
+                    ),
                 };
             });
         },
@@ -201,16 +243,21 @@ export default Shopware.Component.wrapComponentConfig({
          * further back (e.g. a single-year table still needs 18 months).
          */
         rangeStart(): Date {
-            const oldestPeriodStart = this.periods[this.periods.length - 1].start;
+            const oldestPeriodStart =
+                this.periods[this.periods.length - 1].start;
             const today = new Date();
             const rollingStart = atNoonUtc(
                 today.getFullYear(),
                 today.getMonth() + 1,
-                1,
+                1
             );
-            rollingStart.setUTCMonth(rollingStart.getUTCMonth() - (Math.max(...ROLLING_MONTHS) - 1));
+            rollingStart.setUTCMonth(
+                rollingStart.getUTCMonth() - (Math.max(...ROLLING_MONTHS) - 1)
+            );
 
-            return rollingStart.getTime() < oldestPeriodStart.getTime() ? rollingStart : oldestPeriodStart;
+            return rollingStart.getTime() < oldestPeriodStart.getTime()
+                ? rollingStart
+                : oldestPeriodStart;
         },
 
         /** `2025` for calendar years, `2025/26` for billing years spanning two. */
@@ -246,10 +293,17 @@ export default Shopware.Component.wrapComponentConfig({
                 return null;
             }
 
-            return atNoonUtc(Number(match[1]), Number(match[2]), Number(match[3] ?? 1));
+            return atNoonUtc(
+                Number(match[1]),
+                Number(match[2]),
+                Number(match[3] ?? 1)
+            );
         },
 
-        buildRows(amountByPeriod: number[], amountByMonth: Record<string, number>): GmvRow[] {
+        buildRows(
+            amountByPeriod: number[],
+            amountByMonth: Record<string, number>
+        ): GmvRow[] {
             const rows: GmvRow[] = this.periods.map((period, index) => {
                 const value = roundMoney(amountByPeriod[index] ?? 0);
 
@@ -264,12 +318,17 @@ export default Shopware.Component.wrapComponentConfig({
 
             ROLLING_MONTHS.forEach((months) => {
                 const value = roundMoney(
-                    this.rollingMonthKeys(months).reduce((sum, key) => sum + (amountByMonth[key] ?? 0), 0),
+                    this.rollingMonthKeys(months).reduce(
+                        (sum, key) => sum + (amountByMonth[key] ?? 0),
+                        0
+                    )
                 );
 
                 rows.push({
                     id: `rolling-${months}`,
-                    label: this.$tc(`frosh-admin-dashboard.widget.gmv.rolling${months}`),
+                    label: this.$tc(
+                        `frosh-admin-dashboard.widget.gmv.rolling${months}`
+                    ),
                     value,
                     formattedValue: this.formatMoney(value),
                     group: 'rolling',
@@ -292,7 +351,9 @@ export default Shopware.Component.wrapComponentConfig({
                 const fromDate = this.rangeStart();
                 const toDate = new Date();
                 const criteria = excludeSaasTestOrders(
-                    baseOrderCriteria(this.salesChannelId, { includeCancelled: true }),
+                    baseOrderCriteria(this.salesChannelId, {
+                        includeCancelled: true,
+                    })
                 );
                 criteria
                     .addFilter(dateRangeFilter(fromDate, toDate))
@@ -300,25 +361,35 @@ export default Shopware.Component.wrapComponentConfig({
                         groupedByCurrencyFactorHistogram(
                             this.interval,
                             Criteria.sum('sumAmount', 'amountTotal'),
-                            'groupedByCurrencyFactor',
-                        ),
+                            'groupedByCurrencyFactor'
+                        )
                     );
 
-                const result = await this.repositoryFactory.create('order').search(criteria, Shopware.Context.api);
+                const result = await this.repositoryFactory
+                    .create('order')
+                    .search(criteria, Shopware.Context.api);
                 const amountByPeriod: number[] = periods.map(() => 0);
                 const amountByMonth: Record<string, number> = {};
 
-                ((result?.aggregations?.groupedByCurrencyFactor?.buckets ?? []) as CurrencyBucket[]).forEach(
-                    (currencyBucket) => {
-                        const factor = parseCurrencyFactor(currencyBucket.key);
-                        if (!factor) {
-                            return;
-                        }
+                (
+                    (result?.aggregations?.groupedByCurrencyFactor?.buckets ??
+                        []) as CurrencyBucket[]
+                ).forEach((currencyBucket) => {
+                    const factor = parseCurrencyFactor(currencyBucket.key);
+                    if (!factor) {
+                        return;
+                    }
 
-                        (currencyBucket.orderDate?.buckets ?? []).forEach((dateBucket) => {
-                            const amount = normaliseAmount(dateBucket.sumAmount?.sum ?? 0, factor);
+                    (currencyBucket.orderDate?.buckets ?? []).forEach(
+                        (dateBucket) => {
+                            const amount = normaliseAmount(
+                                dateBucket.sumAmount?.sum ?? 0,
+                                factor
+                            );
                             const monthKey = dateBucket.key.slice(0, 7);
-                            amountByMonth[monthKey] = roundMoney((amountByMonth[monthKey] ?? 0) + amount);
+                            amountByMonth[monthKey] = roundMoney(
+                                (amountByMonth[monthKey] ?? 0) + amount
+                            );
 
                             const date = this.bucketDate(dateBucket.key);
                             if (!date) {
@@ -327,15 +398,18 @@ export default Shopware.Component.wrapComponentConfig({
 
                             const periodIndex = periods.findIndex(
                                 (period) =>
-                                    date.getTime() >= period.start.getTime() && date.getTime() < period.end.getTime(),
+                                    date.getTime() >= period.start.getTime() &&
+                                    date.getTime() < period.end.getTime()
                             );
 
                             if (periodIndex !== -1) {
-                                amountByPeriod[periodIndex] = roundMoney(amountByPeriod[periodIndex] + amount);
+                                amountByPeriod[periodIndex] = roundMoney(
+                                    amountByPeriod[periodIndex] + amount
+                                );
                             }
-                        });
-                    },
-                );
+                        }
+                    );
+                });
 
                 this.rows = this.buildRows(amountByPeriod, amountByMonth);
             } catch {

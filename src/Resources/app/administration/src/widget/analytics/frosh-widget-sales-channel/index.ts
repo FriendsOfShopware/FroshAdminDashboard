@@ -14,7 +14,9 @@ const { Criteria } = Shopware.Data;
 
 interface ChannelBucket {
     key: string;
-    currencyFactorGroup?: { buckets: Array<{ key: string | number; sumAmount?: { sum: number } }> };
+    currencyFactorGroup?: {
+        buckets: Array<{ key: string | number; sumAmount?: { sum: number } }>;
+    };
 }
 
 /** Sales per sales channel (currency-normalised, cancelled orders excluded). */
@@ -45,7 +47,7 @@ export default Shopware.Component.wrapComponentConfig({
             fromDate: Date,
             toDate: Date,
             interval: Interval,
-            salesChannelId: string | null,
+            salesChannelId: string | null
         ): Promise<BreakdownRow[]> {
             const criteria = baseOrderCriteria(salesChannelId);
             criteria
@@ -61,19 +63,34 @@ export default Shopware.Component.wrapComponentConfig({
                             'currencyFactor',
                             null,
                             null,
-                            Criteria.sum('sumAmount', 'amountTotal'),
-                        ),
-                    ),
+                            Criteria.sum('sumAmount', 'amountTotal')
+                        )
+                    )
                 );
 
-            const result = await this.repositoryFactory.create('order').search(criteria, Shopware.Context.api);
+            const result = await this.repositoryFactory
+                .create('order')
+                .search(criteria, Shopware.Context.api);
             const aggregations = result?.aggregations ?? {};
 
             const totalById: Record<string, number> = {};
-            ((aggregations.salesChannelSales?.buckets ?? []) as ChannelBucket[]).forEach((channelBucket) => {
-                const channelTotal = (channelBucket.currencyFactorGroup?.buckets ?? []).reduce((sum, currencyBucket) => {
+            (
+                (aggregations.salesChannelSales?.buckets ??
+                    []) as ChannelBucket[]
+            ).forEach((channelBucket) => {
+                const channelTotal = (
+                    channelBucket.currencyFactorGroup?.buckets ?? []
+                ).reduce((sum, currencyBucket) => {
                     const factor = parseCurrencyFactor(currencyBucket.key);
-                    return factor ? roundMoney(sum + normaliseAmount(currencyBucket.sumAmount?.sum ?? 0, factor)) : sum;
+                    return factor
+                        ? roundMoney(
+                              sum +
+                                  normaliseAmount(
+                                      currencyBucket.sumAmount?.sum ?? 0,
+                                      factor
+                                  )
+                          )
+                        : sum;
                 }, 0);
                 totalById[channelBucket.key] = channelTotal;
             });
@@ -85,15 +102,30 @@ export default Shopware.Component.wrapComponentConfig({
 
             const nameCriteria = new Criteria(1, ids.length);
             nameCriteria.setIds(ids);
-            const channels = await this.repositoryFactory.create('sales_channel').search(nameCriteria, Shopware.Context.api);
+            const channels = await this.repositoryFactory
+                .create('sales_channel')
+                .search(nameCriteria, Shopware.Context.api);
 
             return channels
-                .map((channel: { id: string; translated?: { name?: string }; name?: string }) => ({
-                    id: channel.id,
-                    name: channel.translated?.name ?? channel.name ?? channel.id,
-                    value: totalById[channel.id] ?? 0,
-                    formattedValue: this.currencyFilter(totalById[channel.id] ?? 0, this.systemCurrencyISOCode, 2),
-                }))
+                .map(
+                    (channel: {
+                        id: string;
+                        translated?: { name?: string };
+                        name?: string;
+                    }) => ({
+                        id: channel.id,
+                        name:
+                            channel.translated?.name ??
+                            channel.name ??
+                            channel.id,
+                        value: totalById[channel.id] ?? 0,
+                        formattedValue: this.currencyFilter(
+                            totalById[channel.id] ?? 0,
+                            this.systemCurrencyISOCode,
+                            2
+                        ),
+                    })
+                )
                 .sort((a: BreakdownRow, b: BreakdownRow) => b.value - a.value);
         },
     },

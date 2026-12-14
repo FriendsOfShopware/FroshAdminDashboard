@@ -34,7 +34,9 @@ describe('analytics ranges', () => {
         expect(fromDate.getFullYear()).toBe(2026);
         expect(fromDate.getMonth()).toBe(0);
         expect(fromDate.getDate()).toBe(1);
-        expect(toDate.getTime()).toBe(new Date(2026, 8, 15, 14, 30, 0).getTime());
+        expect(toDate.getTime()).toBe(
+            new Date(2026, 8, 15, 14, 30, 0).getTime()
+        );
         // Span is longer than ~6 months → monthly histogram buckets.
         expect(interval.interval).toBe('month');
     });
@@ -45,8 +47,12 @@ describe('analytics ranges', () => {
 
         const { fromDate, toDate } = rangeDates('30Days');
 
-        expect(toDate.getTime()).toBe(new Date(2026, 5, 20, 12, 0, 0).getTime());
-        expect(fromDate.getTime()).toBe(new Date(2026, 4, 21, 12, 0, 0).getTime());
+        expect(toDate.getTime()).toBe(
+            new Date(2026, 5, 20, 12, 0, 0).getTime()
+        );
+        expect(fromDate.getTime()).toBe(
+            new Date(2026, 4, 21, 12, 0, 0).getTime()
+        );
     });
 
     it('supports a 720-day rolling window', () => {
@@ -55,8 +61,12 @@ describe('analytics ranges', () => {
 
         const { fromDate, toDate } = rangeDates('720Days');
 
-        expect(toDate.getTime()).toBe(new Date(2026, 5, 20, 12, 0, 0).getTime());
-        expect(fromDate.getTime()).toBe(new Date(2024, 5, 30, 12, 0, 0).getTime());
+        expect(toDate.getTime()).toBe(
+            new Date(2026, 5, 20, 12, 0, 0).getTime()
+        );
+        expect(fromDate.getTime()).toBe(
+            new Date(2024, 5, 30, 12, 0, 0).getTime()
+        );
     });
 
     it('supports the range from 720 to 360 days ago', () => {
@@ -65,7 +75,11 @@ describe('analytics ranges', () => {
 
         const { fromDate, toDate } = rangeDates('720To360Days');
 
-        expect(fromDate.getTime()).toBe(new Date(2024, 5, 30, 12, 0, 0).getTime());
-        expect(toDate.getTime()).toBe(new Date(2025, 5, 25, 12, 0, 0).getTime());
+        expect(fromDate.getTime()).toBe(
+            new Date(2024, 5, 30, 12, 0, 0).getTime()
+        );
+        expect(toDate.getTime()).toBe(
+            new Date(2025, 5, 25, 12, 0, 0).getTime()
+        );
     });
 });

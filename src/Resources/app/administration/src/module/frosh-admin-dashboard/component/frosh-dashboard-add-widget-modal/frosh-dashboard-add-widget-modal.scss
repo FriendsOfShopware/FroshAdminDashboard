@@ -37,11 +37,16 @@
         background: var(--color-elevation-surface-raised, #fff);
         cursor: pointer;
         text-align: left;
-        transition: border-color 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+        transition:
+            border-color 0.1s ease-in-out,
+            box-shadow 0.1s ease-in-out;
 
         &:hover {
             border-color: var(--color-border-brand-selected, #189eff);
-            box-shadow: var(--elevation-shadow-raised, 0 4px 12px rgba(0, 0, 0, 0.1));
+            box-shadow: var(
+                --elevation-shadow-raised,
+                0 4px 12px rgba(0, 0, 0, 0.1)
+            );
         }
 
         &.is--disabled {

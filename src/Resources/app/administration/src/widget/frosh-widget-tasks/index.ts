@@ -31,10 +31,17 @@ export default Shopware.Component.wrapComponentConfig({
         },
     },
 
-    data(): { tasks: Task[]; newTask: string; editingId: string | null; editText: string } {
+    data(): {
+        tasks: Task[];
+        newTask: string;
+        editingId: string | null;
+        editText: string;
+    } {
         return {
             // Local working copy seeded from the persisted settings.
-            tasks: Array.isArray(this.settings.tasks) ? this.settings.tasks.map((task) => ({ ...task })) : [],
+            tasks: Array.isArray(this.settings.tasks)
+                ? this.settings.tasks.map((task) => ({ ...task }))
+                : [],
             newTask: '',
             editingId: null,
             editText: '',
@@ -47,7 +54,9 @@ export default Shopware.Component.wrapComponentConfig({
         },
 
         visibleTasks(): Task[] {
-            return this.hideCompleted ? this.tasks.filter((task) => !task.done) : this.tasks;
+            return this.hideCompleted
+                ? this.tasks.filter((task) => !task.done)
+                : this.tasks;
         },
 
         openCount(): number {
@@ -66,7 +75,11 @@ export default Shopware.Component.wrapComponentConfig({
                 return;
             }
 
-            this.tasks.push({ id: Shopware.Utils.createId(), text, done: false });
+            this.tasks.push({
+                id: Shopware.Utils.createId(),
+                text,
+                done: false,
+            });
             this.newTask = '';
             this.persist();
         },
@@ -80,7 +93,9 @@ export default Shopware.Component.wrapComponentConfig({
             this.editingId = task.id;
             this.editText = task.text;
             this.$nextTick(() => {
-                const input = this.$el.querySelector('.frosh-widget-tasks__edit-input input');
+                const input = this.$el.querySelector(
+                    '.frosh-widget-tasks__edit-input input'
+                );
                 if (input) {
                     (input as HTMLInputElement).focus();
                     (input as HTMLInputElement).select();

@@ -31,17 +31,24 @@ export default Shopware.Component.wrapComponentConfig({
             fromDate: Date,
             toDate: Date,
             interval: Interval,
-            salesChannelId: string | null,
+            salesChannelId: string | null
         ): Promise<TimeseriesResult> {
             const criteria = new Criteria(1, 1);
             criteria.setTotalCountMode(0);
 
             if (salesChannelId) {
-                criteria.addFilter(Criteria.equals('salesChannelId', salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('salesChannelId', salesChannelId)
+                );
             }
 
             criteria
-                .addFilter(Criteria.range('createdAt', { gte: toStorageDateTime(fromDate), lte: toStorageDateTime(toDate) }))
+                .addFilter(
+                    Criteria.range('createdAt', {
+                        gte: toStorageDateTime(fromDate),
+                        lte: toStorageDateTime(toDate),
+                    })
+                )
                 .addAggregation(
                     Criteria.histogram(
                         'createdAt',
@@ -49,14 +56,20 @@ export default Shopware.Component.wrapComponentConfig({
                         interval.interval,
                         interval.format,
                         Criteria.count('countAgg', 'id'),
-                        userTimeZone(),
-                    ),
+                        userTimeZone()
+                    )
                 );
 
-            const result = await this.repositoryFactory.create('customer').search(criteria, Shopware.Context.api);
-            const buckets = (result?.aggregations?.createdAt?.buckets ?? []) as CountBucket[];
+            const result = await this.repositoryFactory
+                .create('customer')
+                .search(criteria, Shopware.Context.api);
+            const buckets = (result?.aggregations?.createdAt?.buckets ??
+                []) as CountBucket[];
 
-            const series = bucketsToSeries(buckets, (bucket) => (bucket as CountBucket).countAgg?.count ?? 0);
+            const series = bucketsToSeries(
+                buckets,
+                (bucket) => (bucket as CountBucket).countAgg?.count ?? 0
+            );
             const summary = series.reduce((sum, point) => sum + point.y, 0);
 
             return { series, summary };

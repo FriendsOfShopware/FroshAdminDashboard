@@ -42,7 +42,7 @@ export default Shopware.Component.wrapComponentConfig({
         isLoading: boolean;
         processingIds: string[];
         reviewToDelete: ReviewItem | null;
-        } {
+    } {
         return {
             reviews: [],
             isLoading: true,
@@ -75,17 +75,36 @@ export default Shopware.Component.wrapComponentConfig({
             criteria.addAssociation('salesChannel');
 
             if (this.salesChannelId) {
-                criteria.addFilter(Criteria.equals('salesChannelId', this.salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('salesChannelId', this.salesChannelId)
+                );
             }
 
             return criteria;
         },
 
-        columns(): Array<{ property: string; label: string; width?: string; align?: string }> {
+        columns(): Array<{
+            property: string;
+            label: string;
+            width?: string;
+            align?: string;
+        }> {
             return [
-                { property: 'title', label: this.$tc('sw-review.list.columnTitle') },
-                { property: 'points', label: this.$tc('sw-review.list.columnPoints'), width: '120px' },
-                { property: 'actions', label: '', width: '80px', align: 'right' },
+                {
+                    property: 'title',
+                    label: this.$tc('sw-review.list.columnTitle'),
+                },
+                {
+                    property: 'points',
+                    label: this.$tc('sw-review.list.columnPoints'),
+                    width: '120px',
+                },
+                {
+                    property: 'actions',
+                    label: '',
+                    width: '80px',
+                    align: 'right',
+                },
             ];
         },
     },
@@ -108,7 +127,10 @@ export default Shopware.Component.wrapComponentConfig({
 
             this.isLoading = true;
             try {
-                this.reviews = await this.reviewRepository.search(this.reviewCriteria, Shopware.Context.api);
+                this.reviews = await this.reviewRepository.search(
+                    this.reviewCriteria,
+                    Shopware.Context.api
+                );
             } finally {
                 this.isLoading = false;
             }
@@ -119,7 +141,10 @@ export default Shopware.Component.wrapComponentConfig({
         },
 
         async onApprove(review: ReviewItem): Promise<void> {
-            if (!this.acl.can('review.editor') || this.isProcessing(review.id)) {
+            if (
+                !this.acl.can('review.editor') ||
+                this.isProcessing(review.id)
+            ) {
                 return;
             }
 
@@ -128,16 +153,22 @@ export default Shopware.Component.wrapComponentConfig({
                 review.status = true;
                 await this.reviewRepository.save(review, Shopware.Context.api);
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-admin-dashboard.widget.pendingReviews.approveSuccess'),
+                    message: this.$tc(
+                        'frosh-admin-dashboard.widget.pendingReviews.approveSuccess'
+                    ),
                 });
                 await this.loadReviews();
             } catch {
                 review.status = false;
                 this.createNotificationError({
-                    message: this.$tc('frosh-admin-dashboard.widget.pendingReviews.error'),
+                    message: this.$tc(
+                        'frosh-admin-dashboard.widget.pendingReviews.error'
+                    ),
                 });
             } finally {
-                this.processingIds = this.processingIds.filter((id) => id !== review.id);
+                this.processingIds = this.processingIds.filter(
+                    (id) => id !== review.id
+                );
             }
         },
 
@@ -160,17 +191,26 @@ export default Shopware.Component.wrapComponentConfig({
 
             this.processingIds.push(review.id);
             try {
-                await this.reviewRepository.delete(review.id, Shopware.Context.api);
+                await this.reviewRepository.delete(
+                    review.id,
+                    Shopware.Context.api
+                );
                 this.createNotificationSuccess({
-                    message: this.$tc('frosh-admin-dashboard.widget.pendingReviews.declineSuccess'),
+                    message: this.$tc(
+                        'frosh-admin-dashboard.widget.pendingReviews.declineSuccess'
+                    ),
                 });
                 await this.loadReviews();
             } catch {
                 this.createNotificationError({
-                    message: this.$tc('frosh-admin-dashboard.widget.pendingReviews.error'),
+                    message: this.$tc(
+                        'frosh-admin-dashboard.widget.pendingReviews.error'
+                    ),
                 });
             } finally {
-                this.processingIds = this.processingIds.filter((id) => id !== review.id);
+                this.processingIds = this.processingIds.filter(
+                    (id) => id !== review.id
+                );
                 this.reviewToDelete = null;
             }
         },

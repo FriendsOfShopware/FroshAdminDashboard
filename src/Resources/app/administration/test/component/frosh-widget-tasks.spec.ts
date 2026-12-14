@@ -25,11 +25,18 @@ describe('frosh-widget-tasks', () => {
             },
         });
 
-        expect(wrapper.vm.visibleTasks.map((task: { id: string }) => task.id)).toEqual(['open']);
+        expect(
+            wrapper.vm.visibleTasks.map((task: { id: string }) => task.id)
+        ).toEqual(['open']);
         wrapper.vm.newTask = '  New task  ';
         wrapper.vm.onAddTask();
 
-        expect(wrapper.vm.tasks.at(-1)).toMatchObject({ text: 'New task', done: false });
-        expect(wrapper.emitted('update-settings')?.at(-1)).toEqual([{ tasks: wrapper.vm.tasks }]);
+        expect(wrapper.vm.tasks.at(-1)).toMatchObject({
+            text: 'New task',
+            done: false,
+        });
+        expect(wrapper.emitted('update-settings')?.at(-1)).toEqual([
+            { tasks: wrapper.vm.tasks },
+        ]);
     });
 });

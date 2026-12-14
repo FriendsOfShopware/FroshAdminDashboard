@@ -24,7 +24,14 @@ export type WidgetSize = 'small' | 'medium' | 'large' | 'full';
 
 export const ALL_SIZES: WidgetSize[] = ['small', 'medium', 'large', 'full'];
 
-export type WidgetSettingType = 'text' | 'textarea' | 'number' | 'switch' | 'select' | 'colorpicker' | 'entity';
+export type WidgetSettingType =
+    | 'text'
+    | 'textarea'
+    | 'number'
+    | 'switch'
+    | 'select'
+    | 'colorpicker'
+    | 'entity';
 
 export interface WidgetSettingOption {
     /** Stored value. */
@@ -110,12 +117,21 @@ class WidgetRegistry {
     private readonly widgets: Map<string, DashboardWidget> = new Map();
 
     private readonly groups: Map<string, WidgetGroup> = new Map([
-        [FALLBACK_GROUP_ID, { id: FALLBACK_GROUP_ID, label: 'frosh-admin-dashboard.group.other', position: 1000 }],
+        [
+            FALLBACK_GROUP_ID,
+            {
+                id: FALLBACK_GROUP_ID,
+                label: 'frosh-admin-dashboard.group.other',
+                position: 1000,
+            },
+        ],
     ]);
 
     registerGroup(group: WidgetGroup): void {
         if (!group.id) {
-            throw new Error('[FroshAdminDashboard] A widget group needs an "id".');
+            throw new Error(
+                '[FroshAdminDashboard] A widget group needs an "id".'
+            );
         }
 
         this.groups.set(group.id, { position: 100, ...group });
@@ -127,23 +143,33 @@ class WidgetRegistry {
 
     /** Groups ordered by position, then label. */
     getGroups(): WidgetGroup[] {
-        return [...this.groups.values()].sort((a, b) => (a.position ?? 100) - (b.position ?? 100));
+        return [...this.groups.values()].sort(
+            (a, b) => (a.position ?? 100) - (b.position ?? 100)
+        );
     }
 
     registerWidget(widget: DashboardWidget): void {
         if (!widget.id || !widget.component) {
-            throw new Error('[FroshAdminDashboard] A widget needs at least an "id" and a "component".');
+            throw new Error(
+                '[FroshAdminDashboard] A widget needs at least an "id" and a "component".'
+            );
         }
 
         if (this.widgets.has(widget.id)) {
             // Last registration wins so plugins can override built-in widgets.
-            console.warn(`[FroshAdminDashboard] Widget "${widget.id}" is already registered and will be overridden.`);
+            console.warn(
+                `[FroshAdminDashboard] Widget "${widget.id}" is already registered and will be overridden.`
+            );
         }
 
-        const supportedSizes = widget.supportedSizes?.length ? widget.supportedSizes : [...ALL_SIZES];
+        const supportedSizes = widget.supportedSizes?.length
+            ? widget.supportedSizes
+            : [...ALL_SIZES];
         // Keep the default size valid: fall back to the first supported size.
         const defaultSize =
-            widget.defaultSize && supportedSizes.includes(widget.defaultSize) ? widget.defaultSize : supportedSizes[0];
+            widget.defaultSize && supportedSizes.includes(widget.defaultSize)
+                ? widget.defaultSize
+                : supportedSizes[0];
 
         this.widgets.set(widget.id, {
             unique: false,
@@ -171,7 +197,9 @@ class WidgetRegistry {
             return [];
         }
 
-        const acl = Shopware.Service('acl') as { can: (privilege: string) => boolean };
+        const acl = Shopware.Service('acl') as {
+            can: (privilege: string) => boolean;
+        };
         return widget.acl.filter((privilege) => !acl.can(privilege));
     }
 

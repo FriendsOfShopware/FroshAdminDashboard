@@ -61,19 +61,40 @@ export default Shopware.Component.wrapComponentConfig({
             criteria.addAssociation('salesChannel');
 
             if (this.salesChannelId) {
-                criteria.addFilter(Criteria.equals('salesChannelId', this.salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('salesChannelId', this.salesChannelId)
+                );
             }
 
             return criteria;
         },
 
-        columns(): Array<{ property: string; label: string; allowResize?: boolean }> {
+        columns(): Array<{
+            property: string;
+            label: string;
+            allowResize?: boolean;
+        }> {
             return [
-                { property: 'orderNumber', label: this.$tc('sw-order.list.columnOrderNumber') },
-                { property: 'orderCustomer.firstName', label: this.$tc('sw-order.list.columnCustomerName') },
-                { property: 'amountTotal', label: this.$tc('sw-order.list.columnAmount') },
-                { property: 'stateMachineState.name', label: this.$tc('sw-order.list.columnState') },
-                { property: 'orderDateTime', label: this.$tc('sw-order.list.orderDate') },
+                {
+                    property: 'orderNumber',
+                    label: this.$tc('sw-order.list.columnOrderNumber'),
+                },
+                {
+                    property: 'orderCustomer.firstName',
+                    label: this.$tc('sw-order.list.columnCustomerName'),
+                },
+                {
+                    property: 'amountTotal',
+                    label: this.$tc('sw-order.list.columnAmount'),
+                },
+                {
+                    property: 'stateMachineState.name',
+                    label: this.$tc('sw-order.list.columnState'),
+                },
+                {
+                    property: 'orderDateTime',
+                    label: this.$tc('sw-order.list.orderDate'),
+                },
             ];
         },
     },
@@ -98,15 +119,22 @@ export default Shopware.Component.wrapComponentConfig({
 
             this.isLoading = true;
             try {
-                this.orders = await this.orderRepository.search(this.orderCriteria, Shopware.Context.api);
+                this.orders = await this.orderRepository.search(
+                    this.orderCriteria,
+                    Shopware.Context.api
+                );
             } finally {
                 this.isLoading = false;
             }
         },
 
-        getVariantFromOrderState(order: { stateMachineState?: { technicalName?: string } }): string {
-            return this.stateStyleDataProviderService.getStyle('order.state', order.stateMachineState?.technicalName)
-                .colorCode;
+        getVariantFromOrderState(order: {
+            stateMachineState?: { technicalName?: string };
+        }): string {
+            return this.stateStyleDataProviderService.getStyle(
+                'order.state',
+                order.stateMachineState?.technicalName
+            ).colorCode;
         },
     },
 });

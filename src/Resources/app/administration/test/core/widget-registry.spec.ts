@@ -19,8 +19,13 @@ describe('widgetRegistry', () => {
 
             const widget = widgetRegistry.getWidget('vitest-dashboard-widget');
 
-            expect(widget).toMatchObject({ defaultSize: 'small', supportedSizes: ['small', 'large'] });
-            expect(widgetRegistry.missingPrivileges(widget!)).toEqual(['customer.viewer']);
+            expect(widget).toMatchObject({
+                defaultSize: 'small',
+                supportedSizes: ['small', 'large'],
+            });
+            expect(widgetRegistry.missingPrivileges(widget!)).toEqual([
+                'customer.viewer',
+            ]);
             expect(widgetRegistry.hasAccess(widget!)).toBe(false);
         });
     });

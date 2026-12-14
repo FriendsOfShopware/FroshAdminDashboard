@@ -11,7 +11,10 @@ export interface Interval {
     format: string;
 }
 
-export const HOUR_INTERVAL: Interval = { interval: 'hour', format: 'Y-m-d H:00:00' };
+export const HOUR_INTERVAL: Interval = {
+    interval: 'hour',
+    format: 'Y-m-d H:00:00',
+};
 export const DAY_INTERVAL: Interval = { interval: 'day', format: 'Y-m-d' };
 export const MONTH_INTERVAL: Interval = { interval: 'month', format: 'Y-m' };
 
@@ -32,6 +35,10 @@ export function intervalFromDates(fromDate: Date, toDate: Date): Interval {
 }
 
 /** The histogram bucket field — orders/customers use a datetime for hourly. */
-export function histogramField(interval: Interval, dateTimeField: string, dateField: string): string {
+export function histogramField(
+    interval: Interval,
+    dateTimeField: string,
+    dateField: string
+): string {
     return interval.interval === 'hour' ? dateTimeField : dateField;
 }

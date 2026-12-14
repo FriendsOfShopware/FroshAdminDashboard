@@ -2,7 +2,10 @@ import './frosh-dashboard-widget.scss';
 import template from './frosh-dashboard-widget.html.twig';
 import type { PropType } from 'vue';
 import type { PlacedWidget } from '../../../../core/dashboard-layout.service';
-import type { DashboardWidget, WidgetSize } from '../../../../core/widget-registry';
+import type {
+    DashboardWidget,
+    WidgetSize,
+} from '../../../../core/widget-registry';
 import { ALL_SIZES, widgetRegistry } from '../../../../core/widget-registry';
 
 const SIZE_LABELS: Record<WidgetSize, string> = {
@@ -45,7 +48,9 @@ export default Shopware.Component.wrapComponentConfig({
         },
 
         label(): string {
-            return this.definition ? this.$tc(this.definition.label) : this.placed.widgetId;
+            return this.definition
+                ? this.$tc(this.definition.label)
+                : this.placed.widgetId;
         },
 
         /** Unique heading id so the widget region can reference it via aria-labelledby. */
@@ -70,11 +75,15 @@ export default Shopware.Component.wrapComponentConfig({
 
         /** False when the user lacks an ACL privilege the widget requires. */
         hasAccess(): boolean {
-            return this.definition ? widgetRegistry.hasAccess(this.definition) : true;
+            return this.definition
+                ? widgetRegistry.hasAccess(this.definition)
+                : true;
         },
 
         missingPrivileges(): string[] {
-            return this.definition ? widgetRegistry.missingPrivileges(this.definition) : [];
+            return this.definition
+                ? widgetRegistry.missingPrivileges(this.definition)
+                : [];
         },
     },
 

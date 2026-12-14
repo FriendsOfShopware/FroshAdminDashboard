@@ -3,11 +3,26 @@ import snippets from './snippet';
 const { Component, Module } = Shopware;
 
 // Modular dashboard building blocks.
-Component.register('frosh-dashboard-grid', () => import('./component/frosh-dashboard-grid'));
-Component.register('frosh-dashboard-widget', () => import('./component/frosh-dashboard-widget'));
-Component.register('frosh-dashboard-add-widget-modal', () => import('./component/frosh-dashboard-add-widget-modal'));
-Component.register('frosh-dashboard-settings-modal', () => import('./component/frosh-dashboard-settings-modal'));
-Component.register('frosh-dashboard-index', () => import('./page/frosh-dashboard-index'));
+Component.register(
+    'frosh-dashboard-grid',
+    () => import('./component/frosh-dashboard-grid')
+);
+Component.register(
+    'frosh-dashboard-widget',
+    () => import('./component/frosh-dashboard-widget')
+);
+Component.register(
+    'frosh-dashboard-add-widget-modal',
+    () => import('./component/frosh-dashboard-add-widget-modal')
+);
+Component.register(
+    'frosh-dashboard-settings-modal',
+    () => import('./component/frosh-dashboard-settings-modal')
+);
+Component.register(
+    'frosh-dashboard-index',
+    () => import('./page/frosh-dashboard-index')
+);
 
 // Replace the dashboard page via route middleware: when the core
 // `sw.dashboard.index` route resolves, swap its rendered component for our

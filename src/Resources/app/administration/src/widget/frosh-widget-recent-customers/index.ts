@@ -56,7 +56,9 @@ export default Shopware.Component.wrapComponentConfig({
             criteria.addAssociation('group');
 
             if (this.salesChannelId) {
-                criteria.addFilter(Criteria.equals('salesChannelId', this.salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('salesChannelId', this.salesChannelId)
+                );
             }
 
             return criteria;
@@ -64,11 +66,28 @@ export default Shopware.Component.wrapComponentConfig({
 
         columns(): Array<{ property: string; label: string }> {
             return [
-                { property: 'firstName', label: this.$tc('sw-customer.list.columnName') },
-                { property: 'customerNumber', label: this.$tc('sw-customer.list.columnCustomerNumber') },
-                { property: 'email', label: this.$tc('sw-customer.list.columnEmail') },
-                { property: 'salesChannel.name', label: this.$tc('frosh-admin-dashboard.widget.recentCustomers.columnSalesChannel') },
-                { property: 'createdAt', label: this.$tc('sw-customer.list.columnCreatedAt') },
+                {
+                    property: 'firstName',
+                    label: this.$tc('sw-customer.list.columnName'),
+                },
+                {
+                    property: 'customerNumber',
+                    label: this.$tc('sw-customer.list.columnCustomerNumber'),
+                },
+                {
+                    property: 'email',
+                    label: this.$tc('sw-customer.list.columnEmail'),
+                },
+                {
+                    property: 'salesChannel.name',
+                    label: this.$tc(
+                        'frosh-admin-dashboard.widget.recentCustomers.columnSalesChannel'
+                    ),
+                },
+                {
+                    property: 'createdAt',
+                    label: this.$tc('sw-customer.list.columnCreatedAt'),
+                },
             ];
         },
     },
@@ -93,7 +112,10 @@ export default Shopware.Component.wrapComponentConfig({
 
             this.isLoading = true;
             try {
-                this.customers = await this.customerRepository.search(this.customerCriteria, Shopware.Context.api);
+                this.customers = await this.customerRepository.search(
+                    this.customerCriteria,
+                    Shopware.Context.api
+                );
             } finally {
                 this.isLoading = false;
             }

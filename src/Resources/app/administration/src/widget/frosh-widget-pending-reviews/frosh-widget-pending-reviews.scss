@@ -25,7 +25,10 @@
         border-radius: var(--border-radius-default, 4px);
         background: var(--color-elevation-surface-raised, #fff);
         cursor: pointer;
-        transition: background 0.1s ease-in-out, color 0.1s ease-in-out, border-color 0.1s ease-in-out;
+        transition:
+            background 0.1s ease-in-out,
+            color 0.1s ease-in-out,
+            border-color 0.1s ease-in-out;
 
         &--approve:hover:not(:disabled) {
             color: #fff;

@@ -1,7 +1,10 @@
 import template from './frosh-widget-number-of-customer.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../_common/interval';
-import type { SeriesPoint, TimeseriesResult } from '../_base/frosh-analytics-timeseries';
+import type {
+    SeriesPoint,
+    TimeseriesResult,
+} from '../_base/frosh-analytics-timeseries';
 import { parseBucketDate } from '../_common/series';
 import { toStorageDateTime, userTimeZone } from '../_common/order-criteria';
 
@@ -35,12 +38,14 @@ export default Shopware.Component.wrapComponentConfig({
             fromDate: Date,
             toDate: Date,
             interval: Interval,
-            salesChannelId: string | null,
+            salesChannelId: string | null
         ): Promise<TimeseriesResult> {
             const criteria = new Criteria(1, 1);
 
             if (salesChannelId) {
-                criteria.addFilter(Criteria.equals('salesChannelId', salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('salesChannelId', salesChannelId)
+                );
             }
 
             // `total` is the cumulative customer count as of now. No upper-bound
@@ -55,18 +60,28 @@ export default Shopware.Component.wrapComponentConfig({
                     interval.format,
                     Criteria.filter(
                         'filter',
-                        [Criteria.range('createdAt', { gte: toStorageDateTime(fromDate), lte: toStorageDateTime(toDate) })],
-                        Criteria.count('countAgg', 'id'),
+                        [
+                            Criteria.range('createdAt', {
+                                gte: toStorageDateTime(fromDate),
+                                lte: toStorageDateTime(toDate),
+                            }),
+                        ],
+                        Criteria.count('countAgg', 'id')
                     ),
-                    userTimeZone(),
-                ),
+                    userTimeZone()
+                )
             );
 
-            const result = await this.repositoryFactory.create('customer').search(criteria, Shopware.Context.api);
+            const result = await this.repositoryFactory
+                .create('customer')
+                .search(criteria, Shopware.Context.api);
             const total = result?.total ?? 0;
 
             const newByDate: Record<string, number> = {};
-            ((result?.aggregations?.createdAt?.buckets ?? []) as CountBucket[]).forEach((bucket) => {
+            (
+                (result?.aggregations?.createdAt?.buckets ??
+                    []) as CountBucket[]
+            ).forEach((bucket) => {
                 newByDate[bucket.key] = bucket.filter?.countAgg?.count ?? 0;
             });
 
@@ -80,7 +95,10 @@ export default Shopware.Component.wrapComponentConfig({
             }
 
             const series: SeriesPoint[] = keys
-                .map((key) => ({ x: parseBucketDate(key), y: cumulativeByKey[key] }))
+                .map((key) => ({
+                    x: parseBucketDate(key),
+                    y: cumulativeByKey[key],
+                }))
                 .sort((a, b) => a.x - b.x);
 
             return { series, summary: total };

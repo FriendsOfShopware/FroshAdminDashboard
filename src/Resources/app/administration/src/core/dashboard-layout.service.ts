@@ -46,7 +46,9 @@ export default class DashboardLayoutService {
     }
 
     async load(): Promise<PlacedWidget[] | null> {
-        const response = await this.userConfigService.search([LAYOUT_CONFIG_KEY]);
+        const response = await this.userConfigService.search([
+            LAYOUT_CONFIG_KEY,
+        ]);
         const value = response?.data?.[LAYOUT_CONFIG_KEY];
 
         if (!Array.isArray(value)) {
@@ -57,14 +59,22 @@ export default class DashboardLayoutService {
         const seenUids = new Set<string>();
 
         return value.reduce<PlacedWidget[]>((layout, entry) => {
-            if (!isRecord(entry) || typeof entry.widgetId !== 'string' || entry.widgetId.length === 0) {
+            if (
+                !isRecord(entry) ||
+                typeof entry.widgetId !== 'string' ||
+                entry.widgetId.length === 0
+            ) {
                 return layout;
             }
 
-            const storedUid = typeof entry.uid === 'string' && entry.uid.length > 0 ? entry.uid : null;
-            const uid = storedUid && !seenUids.has(storedUid)
-                ? storedUid
-                : `${entry.widgetId}-${Shopware.Utils.createId()}`;
+            const storedUid =
+                typeof entry.uid === 'string' && entry.uid.length > 0
+                    ? entry.uid
+                    : null;
+            const uid =
+                storedUid && !seenUids.has(storedUid)
+                    ? storedUid
+                    : `${entry.widgetId}-${Shopware.Utils.createId()}`;
 
             seenUids.add(uid);
 

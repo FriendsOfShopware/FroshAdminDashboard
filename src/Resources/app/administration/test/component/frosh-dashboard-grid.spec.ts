@@ -1,15 +1,20 @@
-import { flushPromises, mountShopwareComponent } from '@friendsofshopware/vitest-shopware-admin-bridge/test-utils';
+import {
+    flushPromises,
+    mountShopwareComponent,
+} from '@friendsofshopware/vitest-shopware-admin-bridge/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import '../../src/main';
 
 describe('frosh-dashboard-grid', () => {
     it('loads the saved layout and persists resized and merged widget settings', async () => {
-        const stored = [{
-            uid: 'notes-1',
-            widgetId: 'frosh-widget-notes',
-            size: 'medium',
-            settings: { accent: '#fbd34d', text: 'Initial' },
-        }];
+        const stored = [
+            {
+                uid: 'notes-1',
+                widgetId: 'frosh-widget-notes',
+                size: 'medium',
+                settings: { accent: '#fbd34d', text: 'Initial' },
+            },
+        ];
         const layoutService = {
             load: vi.fn().mockResolvedValue(stored),
             save: vi.fn().mockResolvedValue(undefined),
@@ -39,12 +44,14 @@ describe('frosh-dashboard-grid', () => {
         wrapper.vm.onWidgetSettingsUpdate('notes-1', { text: 'Updated' });
         await flushPromises();
 
-        expect(layoutService.save).toHaveBeenLastCalledWith([{
-            uid: 'notes-1',
-            widgetId: 'frosh-widget-notes',
-            size: 'large',
-            settings: { accent: '#fbd34d', text: 'Updated' },
-        }]);
+        expect(layoutService.save).toHaveBeenLastCalledWith([
+            {
+                uid: 'notes-1',
+                widgetId: 'frosh-widget-notes',
+                size: 'large',
+                settings: { accent: '#fbd34d', text: 'Updated' },
+            },
+        ]);
     });
 
     it('applies registry defaults when a widget is added', async () => {

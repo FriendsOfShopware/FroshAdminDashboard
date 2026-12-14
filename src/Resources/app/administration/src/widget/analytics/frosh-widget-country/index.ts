@@ -30,15 +30,26 @@ export default Shopware.Component.wrapComponentConfig({
             fromDate: Date,
             toDate: Date,
             interval: Interval,
-            salesChannelId: string | null,
+            salesChannelId: string | null
         ): Promise<BreakdownRow[]> {
             const criteria = baseOrderCriteria(salesChannelId);
             criteria
                 .addFilter(dateRangeFilter(fromDate, toDate))
-                .addAggregation(Criteria.terms('countrySales', 'billingAddress.countryId', null, null, null));
+                .addAggregation(
+                    Criteria.terms(
+                        'countrySales',
+                        'billingAddress.countryId',
+                        null,
+                        null,
+                        null
+                    )
+                );
 
-            const result = await this.repositoryFactory.create('order').search(criteria, Shopware.Context.api);
-            const buckets = (result?.aggregations?.countrySales?.buckets ?? []) as CountBucket[];
+            const result = await this.repositoryFactory
+                .create('order')
+                .search(criteria, Shopware.Context.api);
+            const buckets = (result?.aggregations?.countrySales?.buckets ??
+                []) as CountBucket[];
 
             const countById: Record<string, number> = {};
             buckets.forEach((bucket) => {
@@ -54,15 +65,28 @@ export default Shopware.Component.wrapComponentConfig({
 
             const nameCriteria = new Criteria(1, ids.length);
             nameCriteria.setIds(ids);
-            const countries = await this.repositoryFactory.create('country').search(nameCriteria, Shopware.Context.api);
+            const countries = await this.repositoryFactory
+                .create('country')
+                .search(nameCriteria, Shopware.Context.api);
 
             return countries
-                .map((country: { id: string; translated?: { name?: string }; name?: string }) => ({
-                    id: country.id,
-                    name: country.translated?.name ?? country.name ?? country.id,
-                    value: countById[country.id] ?? 0,
-                    formattedValue: new Intl.NumberFormat().format(countById[country.id] ?? 0),
-                }))
+                .map(
+                    (country: {
+                        id: string;
+                        translated?: { name?: string };
+                        name?: string;
+                    }) => ({
+                        id: country.id,
+                        name:
+                            country.translated?.name ??
+                            country.name ??
+                            country.id,
+                        value: countById[country.id] ?? 0,
+                        formattedValue: new Intl.NumberFormat().format(
+                            countById[country.id] ?? 0
+                        ),
+                    })
+                )
                 .sort((a: BreakdownRow, b: BreakdownRow) => b.value - a.value);
         },
     },

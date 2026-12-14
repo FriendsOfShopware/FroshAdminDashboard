@@ -13,11 +13,31 @@ export default Shopware.Component.wrapComponentConfig({
     computed: {
         links(): QuickLink[] {
             return [
-                { route: 'sw.product.index', icon: 'regular-products', label: 'frosh-admin-dashboard.widget.quickLinks.products' },
-                { route: 'sw.order.index', icon: 'regular-shopping-bag', label: 'frosh-admin-dashboard.widget.quickLinks.orders' },
-                { route: 'sw.customer.index', icon: 'regular-users', label: 'frosh-admin-dashboard.widget.quickLinks.customers' },
-                { route: 'sw.category.index', icon: 'regular-content', label: 'frosh-admin-dashboard.widget.quickLinks.categories' },
-                { route: 'sw.settings.index', icon: 'regular-cog', label: 'frosh-admin-dashboard.widget.quickLinks.settings' },
+                {
+                    route: 'sw.product.index',
+                    icon: 'regular-products',
+                    label: 'frosh-admin-dashboard.widget.quickLinks.products',
+                },
+                {
+                    route: 'sw.order.index',
+                    icon: 'regular-shopping-bag',
+                    label: 'frosh-admin-dashboard.widget.quickLinks.orders',
+                },
+                {
+                    route: 'sw.customer.index',
+                    icon: 'regular-users',
+                    label: 'frosh-admin-dashboard.widget.quickLinks.customers',
+                },
+                {
+                    route: 'sw.category.index',
+                    icon: 'regular-content',
+                    label: 'frosh-admin-dashboard.widget.quickLinks.categories',
+                },
+                {
+                    route: 'sw.settings.index',
+                    icon: 'regular-cog',
+                    label: 'frosh-admin-dashboard.widget.quickLinks.settings',
+                },
             ];
         },
     },

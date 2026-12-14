@@ -1,8 +1,14 @@
 import './frosh-dashboard-add-widget-modal.scss';
 import template from './frosh-dashboard-add-widget-modal.html.twig';
 import type { PropType } from 'vue';
-import type { DashboardWidget, WidgetGroup } from '../../../../core/widget-registry';
-import { widgetRegistry, FALLBACK_GROUP_ID } from '../../../../core/widget-registry';
+import type {
+    DashboardWidget,
+    WidgetGroup,
+} from '../../../../core/widget-registry';
+import {
+    widgetRegistry,
+    FALLBACK_GROUP_ID,
+} from '../../../../core/widget-registry';
 
 interface WidgetGroupSection {
     group: WidgetGroup;
@@ -32,7 +38,10 @@ export default Shopware.Component.wrapComponentConfig({
         /** Tooltip text listing the privileges the user is missing. */
         missingPrivilegesTooltip(widget: DashboardWidget): string {
             const missing = widgetRegistry.missingPrivileges(widget);
-            return this.$tc('frosh-admin-dashboard.addModal.missingPrivileges', { privileges: missing.join(', ') });
+            return this.$tc(
+                'frosh-admin-dashboard.addModal.missingPrivileges',
+                { privileges: missing.join(', ') }
+            );
         },
 
         onSelect(widget: DashboardWidget): void {
@@ -49,7 +58,10 @@ export default Shopware.Component.wrapComponentConfig({
             const byGroup = new Map<string, DashboardWidget[]>();
 
             this.widgets.forEach((widget) => {
-                const groupId = widget.group && widgetRegistry.getGroup(widget.group) ? widget.group : FALLBACK_GROUP_ID;
+                const groupId =
+                    widget.group && widgetRegistry.getGroup(widget.group)
+                        ? widget.group
+                        : FALLBACK_GROUP_ID;
                 const bucket = byGroup.get(groupId) ?? [];
                 bucket.push(widget);
                 byGroup.set(groupId, bucket);
@@ -58,7 +70,10 @@ export default Shopware.Component.wrapComponentConfig({
             return widgetRegistry
                 .getGroups()
                 .filter((group) => byGroup.has(group.id))
-                .map((group) => ({ group, widgets: byGroup.get(group.id) as DashboardWidget[] }));
+                .map((group) => ({
+                    group,
+                    widgets: byGroup.get(group.id) as DashboardWidget[],
+                }));
         },
     },
 });

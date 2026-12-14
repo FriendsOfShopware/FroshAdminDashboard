@@ -13,7 +13,9 @@ type Aggregation = ReturnType<typeof Criteria.sum>;
 
 /** The admin user's IANA timezone (defaults to UTC) — used to bucket histograms by local days. */
 export function userTimeZone(): string {
-    return (Shopware.Store.get('session').currentUser?.timeZone as string) ?? 'UTC';
+    return (
+        (Shopware.Store.get('session').currentUser?.timeZone as string) ?? 'UTC'
+    );
 }
 
 /**
@@ -47,16 +49,20 @@ export const CANCELLED_ORDER_STATE = 'cancelled';
  */
 export function excludeCancelledOrders(
     criteria: InstanceType<typeof Criteria>,
-    stateField = 'stateMachineState.technicalName',
+    stateField = 'stateMachineState.technicalName'
 ): InstanceType<typeof Criteria> {
-    criteria.addFilter(Criteria.not('AND', [Criteria.equals(stateField, CANCELLED_ORDER_STATE)]));
+    criteria.addFilter(
+        Criteria.not('AND', [
+            Criteria.equals(stateField, CANCELLED_ORDER_STATE),
+        ])
+    );
 
     return criteria;
 }
 
 export function baseOrderCriteria(
     salesChannelId?: string | null,
-    options?: { includeCancelled?: boolean },
+    options?: { includeCancelled?: boolean }
 ): InstanceType<typeof Criteria> {
     const criteria = new Criteria(1, 1);
     criteria.setTotalCountMode(0);
@@ -77,15 +83,24 @@ export function baseOrderCriteria(
  * Shopware Commercial's TurnoverCollector skips SaaS test orders
  * (`custom_fields.saas_test_order = true`). Missing / null is kept.
  */
-export function excludeSaasTestOrders(criteria: InstanceType<typeof Criteria>): InstanceType<typeof Criteria> {
+export function excludeSaasTestOrders(
+    criteria: InstanceType<typeof Criteria>
+): InstanceType<typeof Criteria> {
     // DAL stores/compares the JSON boolean as the string "true". A real boolean
     // `true` does not match, so test orders would be counted as GMV.
-    criteria.addFilter(Criteria.not('AND', [Criteria.equals('customFields.saas_test_order', 'true')]));
+    criteria.addFilter(
+        Criteria.not('AND', [
+            Criteria.equals('customFields.saas_test_order', 'true'),
+        ])
+    );
 
     return criteria;
 }
 
-export function dateRangeFilter(fromDate: Date, toDate: Date): ReturnType<typeof Criteria.range> {
+export function dateRangeFilter(
+    fromDate: Date,
+    toDate: Date
+): ReturnType<typeof Criteria.range> {
     return Criteria.range('orderDate', {
         gte: toStorageDateOnly(fromDate),
         lte: toStorageDateOnly(toDate),
@@ -93,14 +108,17 @@ export function dateRangeFilter(fromDate: Date, toDate: Date): ReturnType<typeof
 }
 
 /** Histogram over the order date, with a nested aggregation. Bucketed by the user's timezone. */
-export function groupedByDateHistogram(interval: Interval, nested: Aggregation): ReturnType<typeof Criteria.histogram> {
+export function groupedByDateHistogram(
+    interval: Interval,
+    nested: Aggregation
+): ReturnType<typeof Criteria.histogram> {
     return Criteria.histogram(
         'groupedByDate',
         histogramField(interval, 'orderDateTime', 'orderDate'),
         interval.interval,
         interval.format,
         nested,
-        userTimeZone(),
+        userTimeZone()
     );
 }
 
@@ -108,7 +126,7 @@ export function groupedByDateHistogram(interval: Interval, nested: Aggregation):
 export function groupedByCurrencyFactorHistogram(
     interval: Interval,
     nested: Aggregation,
-    bucketName: string,
+    bucketName: string
 ): ReturnType<typeof Criteria.terms> {
     return Criteria.terms(
         bucketName,
@@ -121,8 +139,8 @@ export function groupedByCurrencyFactorHistogram(
             interval.interval,
             interval.format,
             nested,
-            userTimeZone(),
-        ),
+            userTimeZone()
+        )
     );
 }
 

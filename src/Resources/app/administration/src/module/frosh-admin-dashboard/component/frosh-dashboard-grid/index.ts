@@ -1,7 +1,10 @@
 import './frosh-dashboard-grid.scss';
 import template from './frosh-dashboard-grid.html.twig';
 import type { PlacedWidget } from '../../../../core/dashboard-layout.service';
-import type { DashboardWidget, WidgetSize } from '../../../../core/widget-registry';
+import type {
+    DashboardWidget,
+    WidgetSize,
+} from '../../../../core/widget-registry';
 import { widgetRegistry } from '../../../../core/widget-registry';
 
 /**
@@ -28,7 +31,7 @@ export default Shopware.Component.wrapComponentConfig({
         dragOverUid: string | null;
         showAddModal: boolean;
         configuringUid: string | null;
-        } {
+    } {
         return {
             layout: [],
             isLoading: true,
@@ -47,15 +50,21 @@ export default Shopware.Component.wrapComponentConfig({
             const usedUniqueIds = new Set(
                 this.layout
                     .map((placed) => widgetRegistry.getWidget(placed.widgetId))
-                    .filter((widget): widget is DashboardWidget => Boolean(widget?.unique))
-                    .map((widget) => widget.id),
+                    .filter((widget): widget is DashboardWidget =>
+                        Boolean(widget?.unique)
+                    )
+                    .map((widget) => widget.id)
             );
 
-            return widgetRegistry.getWidgets().filter((widget) => !usedUniqueIds.has(widget.id));
+            return widgetRegistry
+                .getWidgets()
+                .filter((widget) => !usedUniqueIds.has(widget.id));
         },
 
         configuringPlacement(): PlacedWidget | undefined {
-            return this.layout.find((entry) => entry.uid === this.configuringUid);
+            return this.layout.find(
+                (entry) => entry.uid === this.configuringUid
+            );
         },
 
         configuringDefinition(): DashboardWidget | undefined {
@@ -85,11 +94,19 @@ export default Shopware.Component.wrapComponentConfig({
         getDefaultLayout(): PlacedWidget[] {
             // First-run layout: pick a set of defaults, skipping any the user
             // lacks the ACL privileges for.
-            const defaults = ['frosh-widget-number-of-order', 'frosh-widget-total-sales', 'frosh-widget-quick-links', 'frosh-widget-notes'];
+            const defaults = [
+                'frosh-widget-number-of-order',
+                'frosh-widget-total-sales',
+                'frosh-widget-quick-links',
+                'frosh-widget-notes',
+            ];
 
             return defaults
                 .map((id) => widgetRegistry.getWidget(id))
-                .filter((widget): widget is DashboardWidget => Boolean(widget) && widgetRegistry.hasAccess(widget))
+                .filter(
+                    (widget): widget is DashboardWidget =>
+                        Boolean(widget) && widgetRegistry.hasAccess(widget)
+                )
                 .map((widget) => this.createPlacement(widget.id));
         },
 
@@ -147,7 +164,10 @@ export default Shopware.Component.wrapComponentConfig({
             void this.persist();
         },
 
-        onWidgetSettingsUpdate(uid: string, settings: Record<string, unknown>): void {
+        onWidgetSettingsUpdate(
+            uid: string,
+            settings: Record<string, unknown>
+        ): void {
             const placed = this.layout.find((entry) => entry.uid === uid);
             if (!placed) {
                 return;
@@ -169,7 +189,9 @@ export default Shopware.Component.wrapComponentConfig({
             }
 
             // A full replace from the settings modal (it edits the whole object).
-            const placed = this.layout.find((entry) => entry.uid === this.configuringUid);
+            const placed = this.layout.find(
+                (entry) => entry.uid === this.configuringUid
+            );
             if (placed) {
                 placed.settings = { ...settings };
                 void this.persist();
@@ -203,13 +225,21 @@ export default Shopware.Component.wrapComponentConfig({
         },
 
         onDrop(targetUid: string): void {
-            if (!this.isEditing || this.draggedUid === null || this.draggedUid === targetUid) {
+            if (
+                !this.isEditing ||
+                this.draggedUid === null ||
+                this.draggedUid === targetUid
+            ) {
                 this.resetDragState();
                 return;
             }
 
-            const fromIndex = this.layout.findIndex((entry) => entry.uid === this.draggedUid);
-            const toIndex = this.layout.findIndex((entry) => entry.uid === targetUid);
+            const fromIndex = this.layout.findIndex(
+                (entry) => entry.uid === this.draggedUid
+            );
+            const toIndex = this.layout.findIndex(
+                (entry) => entry.uid === targetUid
+            );
 
             if (fromIndex === -1 || toIndex === -1) {
                 this.resetDragState();
@@ -256,11 +286,15 @@ export default Shopware.Component.wrapComponentConfig({
             try {
                 do {
                     this.hasPendingSave = false;
-                    await this.froshDashboardLayoutService.save(this.copyLayout());
+                    await this.froshDashboardLayoutService.save(
+                        this.copyLayout()
+                    );
                 } while (this.hasPendingSave);
             } catch {
                 this.createNotificationError({
-                    message: this.$tc('frosh-admin-dashboard.notification.saveError'),
+                    message: this.$tc(
+                        'frosh-admin-dashboard.notification.saveError'
+                    ),
                 });
             } finally {
                 this.isSaving = false;

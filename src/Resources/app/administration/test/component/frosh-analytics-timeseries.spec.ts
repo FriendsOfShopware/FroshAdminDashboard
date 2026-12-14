@@ -21,18 +21,24 @@ function mountTimeseries(chartCardTemplate: string) {
 
 describe('frosh-analytics-timeseries', () => {
     it('labels the native range select rendered by sw-chart-card (Shopware <= 6.7.13)', async () => {
-        const wrapper = await mountTimeseries('<div class="sw-chart-card"><select /></div>');
+        const wrapper = await mountTimeseries(
+            '<div class="sw-chart-card"><select /></div>'
+        );
 
-        expect(wrapper.get('select').attributes('aria-label')).toBe('frosh-admin-dashboard.analytics.rangeLabel');
+        expect(wrapper.get('select').attributes('aria-label')).toBe(
+            'frosh-admin-dashboard.analytics.rangeLabel'
+        );
     });
 
     it('labels the mt-select range input rendered by sw-chart-card (Shopware >= 6.7.14)', async () => {
         const wrapper = await mountTimeseries(
-            '<div class="sw-chart-card"><input class="mt-select-selection-list__input" /></div>',
+            '<div class="sw-chart-card"><input class="mt-select-selection-list__input" /></div>'
         );
 
-        expect(wrapper.get('.mt-select-selection-list__input').attributes('aria-label')).toBe(
-            'frosh-admin-dashboard.analytics.rangeLabel',
-        );
+        expect(
+            wrapper
+                .get('.mt-select-selection-list__input')
+                .attributes('aria-label')
+        ).toBe('frosh-admin-dashboard.analytics.rangeLabel');
     });
 });

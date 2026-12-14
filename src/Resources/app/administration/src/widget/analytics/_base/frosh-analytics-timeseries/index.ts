@@ -24,7 +24,7 @@ export type TimeseriesFetcher = (
     fromDate: Date,
     toDate: Date,
     interval: Interval,
-    salesChannelId: string | null,
+    salesChannelId: string | null
 ) => Promise<TimeseriesResult>;
 
 /**
@@ -60,7 +60,10 @@ export default Shopware.Component.wrapComponentConfig({
             default: 'number',
         },
         settings: {
-            type: Object as PropType<{ salesChannelId?: string | null; range?: string }>,
+            type: Object as PropType<{
+                salesChannelId?: string | null;
+                range?: string;
+            }>,
             required: false,
             default: () => ({}),
         },
@@ -71,8 +74,12 @@ export default Shopware.Component.wrapComponentConfig({
         summary: number;
         isLoading: boolean;
         selectedRange: string;
-        currentRangeDates: { fromDate: Date; toDate: Date; interval: Interval } | null;
-        } {
+        currentRangeDates: {
+            fromDate: Date;
+            toDate: Date;
+            interval: Interval;
+        } | null;
+    } {
         return {
             series: [],
             summary: 0,
@@ -89,7 +96,10 @@ export default Shopware.Component.wrapComponentConfig({
 
         /** sw-chart-card seeds its own select from this index on creation. */
         defaultRangeIndex(): number {
-            return Math.max(0, this.availableRanges.indexOf(this.selectedRange));
+            return Math.max(
+                0,
+                this.availableRanges.indexOf(this.selectedRange)
+            );
         },
 
         salesChannelId(): string | null {
@@ -113,7 +123,9 @@ export default Shopware.Component.wrapComponentConfig({
         },
 
         fillEmptyValues(): 'hour' | 'day' {
-            return this.currentRangeDates?.interval.interval === 'hour' ? 'hour' : 'day';
+            return this.currentRangeDates?.interval.interval === 'hour'
+                ? 'hour'
+                : 'day';
         },
 
         chartOptions(): Record<string, unknown> {
@@ -133,12 +145,14 @@ export default Shopware.Component.wrapComponentConfig({
                 yaxis: {
                     min: 0,
                     labels: {
-                        formatter: (value: number) => this.formatChartValue(value, 0),
+                        formatter: (value: number) =>
+                            this.formatChartValue(value, 0),
                     },
                 },
                 tooltip: {
                     y: {
-                        formatter: (value: number) => this.formatChartValue(value, 2),
+                        formatter: (value: number) =>
+                            this.formatChartValue(value, 2),
                     },
                 },
             };
@@ -159,11 +173,17 @@ export default Shopware.Component.wrapComponentConfig({
             const amount = Number.isFinite(value) ? value : 0;
 
             if (this.valueFormat === 'money') {
-                return this.currencyFilter(amount, this.systemCurrencyISOCode, decimals);
+                return this.currencyFilter(
+                    amount,
+                    this.systemCurrencyISOCode,
+                    decimals
+                );
             }
 
             const factor = 10 ** decimals;
-            return new Intl.NumberFormat().format(Math.round(amount * factor) / factor);
+            return new Intl.NumberFormat().format(
+                Math.round(amount * factor) / factor
+            );
         },
 
         /**
@@ -174,30 +194,48 @@ export default Shopware.Component.wrapComponentConfig({
          * (axe: select-name / label).
          */
         labelRangeSelect(attempt = 0): void {
-            const control = this.$el?.querySelector?.('select, .mt-select-selection-list__input');
+            const control = this.$el?.querySelector?.(
+                'select, .mt-select-selection-list__input'
+            );
             if (control) {
                 if (!control.getAttribute('aria-label')) {
-                    control.setAttribute('aria-label', this.$tc('frosh-admin-dashboard.analytics.rangeLabel'));
+                    control.setAttribute(
+                        'aria-label',
+                        this.$tc('frosh-admin-dashboard.analytics.rangeLabel')
+                    );
                 }
                 return;
             }
             if (attempt < 20) {
-                window.setTimeout(() => this.labelRangeSelect(attempt + 1), 150);
+                window.setTimeout(
+                    () => this.labelRangeSelect(attempt + 1),
+                    150
+                );
             }
         },
 
         async load(): Promise<void> {
-            if (!this.acl.can('order.viewer') && !this.acl.can('customer.viewer')) {
+            if (
+                !this.acl.can('order.viewer') &&
+                !this.acl.can('customer.viewer')
+            ) {
                 this.isLoading = false;
                 return;
             }
 
             this.isLoading = true;
-            const { fromDate, toDate, interval } = rangeDates(this.selectedRange);
+            const { fromDate, toDate, interval } = rangeDates(
+                this.selectedRange
+            );
             this.currentRangeDates = { fromDate, toDate, interval };
 
             try {
-                const result = await this.fetcher(fromDate, toDate, interval, this.salesChannelId);
+                const result = await this.fetcher(
+                    fromDate,
+                    toDate,
+                    interval,
+                    this.salesChannelId
+                );
                 this.series = result.series;
                 this.summary = result.summary;
             } catch {

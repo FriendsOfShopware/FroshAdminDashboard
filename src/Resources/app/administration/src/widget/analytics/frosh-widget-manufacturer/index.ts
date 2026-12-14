@@ -2,7 +2,10 @@ import template from './frosh-widget-manufacturer.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../_common/interval';
 import type { BreakdownRow } from '../_base/frosh-analytics-breakdown';
-import { excludeCancelledOrders, toStorageDateTime } from '../_common/order-criteria';
+import {
+    excludeCancelledOrders,
+    toStorageDateTime,
+} from '../_common/order-criteria';
 
 const { Criteria } = Shopware.Data;
 
@@ -30,21 +33,33 @@ export default Shopware.Component.wrapComponentConfig({
             fromDate: Date,
             toDate: Date,
             interval: Interval,
-            salesChannelId: string | null,
+            salesChannelId: string | null
         ): Promise<BreakdownRow[]> {
             const criteria = new Criteria(1, 1);
             criteria.setTotalCountMode(0);
             criteria.addFilter(Criteria.equals('type', 'product'));
-            criteria.addFilter(Criteria.not('AND', [Criteria.equals('product.manufacturerId', null)]));
             criteria.addFilter(
-                Criteria.range('order.orderDateTime', { gte: toStorageDateTime(fromDate), lte: toStorageDateTime(toDate) }),
+                Criteria.not('AND', [
+                    Criteria.equals('product.manufacturerId', null),
+                ])
+            );
+            criteria.addFilter(
+                Criteria.range('order.orderDateTime', {
+                    gte: toStorageDateTime(fromDate),
+                    lte: toStorageDateTime(toDate),
+                })
             );
 
             if (salesChannelId) {
-                criteria.addFilter(Criteria.equals('order.salesChannelId', salesChannelId));
+                criteria.addFilter(
+                    Criteria.equals('order.salesChannelId', salesChannelId)
+                );
             }
 
-            excludeCancelledOrders(criteria, 'order.stateMachineState.technicalName');
+            excludeCancelledOrders(
+                criteria,
+                'order.stateMachineState.technicalName'
+            );
 
             criteria.addAggregation(
                 Criteria.terms(
@@ -52,12 +67,15 @@ export default Shopware.Component.wrapComponentConfig({
                     'product.manufacturerId',
                     null,
                     null,
-                    Criteria.sum('quantitySum', 'quantity'),
-                ),
+                    Criteria.sum('quantitySum', 'quantity')
+                )
             );
 
-            const result = await this.repositoryFactory.create('order_line_item').search(criteria, Shopware.Context.api);
-            const buckets = (result?.aggregations?.manufacturers?.buckets ?? []) as SumBucket[];
+            const result = await this.repositoryFactory
+                .create('order_line_item')
+                .search(criteria, Shopware.Context.api);
+            const buckets = (result?.aggregations?.manufacturers?.buckets ??
+                []) as SumBucket[];
 
             const qtyById: Record<string, number> = {};
             buckets.forEach((bucket) => {
@@ -82,12 +100,23 @@ export default Shopware.Component.wrapComponentConfig({
                 .search(nameCriteria, Shopware.Context.api);
 
             return manufacturers
-                .map((manufacturer: { id: string; translated?: { name?: string }; name?: string }) => ({
-                    id: manufacturer.id,
-                    name: manufacturer.translated?.name ?? manufacturer.name ?? manufacturer.id,
-                    value: qtyById[manufacturer.id] ?? 0,
-                    formattedValue: new Intl.NumberFormat().format(qtyById[manufacturer.id] ?? 0),
-                }))
+                .map(
+                    (manufacturer: {
+                        id: string;
+                        translated?: { name?: string };
+                        name?: string;
+                    }) => ({
+                        id: manufacturer.id,
+                        name:
+                            manufacturer.translated?.name ??
+                            manufacturer.name ??
+                            manufacturer.id,
+                        value: qtyById[manufacturer.id] ?? 0,
+                        formattedValue: new Intl.NumberFormat().format(
+                            qtyById[manufacturer.id] ?? 0
+                        ),
+                    })
+                )
                 .sort((a: BreakdownRow, b: BreakdownRow) => b.value - a.value);
         },
     },

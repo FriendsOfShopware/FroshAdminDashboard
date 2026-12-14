@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import DashboardLayoutService, { LAYOUT_CONFIG_KEY } from '../../src/core/dashboard-layout.service';
+import DashboardLayoutService, {
+    LAYOUT_CONFIG_KEY,
+} from '../../src/core/dashboard-layout.service';
 
 describe('DashboardLayoutService', () => {
     it('discards malformed entries and normalises optional persisted fields', async () => {
@@ -9,8 +11,17 @@ describe('DashboardLayoutService', () => {
                     [LAYOUT_CONFIG_KEY]: [
                         null,
                         { widgetId: '' },
-                        { widgetId: 'orders', uid: 'orders-1', size: 'large', settings: { limit: 10 } },
-                        { widgetId: 'customers', size: 'not-a-size', settings: [] },
+                        {
+                            widgetId: 'orders',
+                            uid: 'orders-1',
+                            size: 'large',
+                            settings: { limit: 10 },
+                        },
+                        {
+                            widgetId: 'customers',
+                            size: 'not-a-size',
+                            settings: [],
+                        },
                     ],
                 },
             }),
@@ -18,7 +29,12 @@ describe('DashboardLayoutService', () => {
         });
 
         await expect(service.load()).resolves.toEqual([
-            { widgetId: 'orders', uid: 'orders-1', size: 'large', settings: { limit: 10 } },
+            {
+                widgetId: 'orders',
+                uid: 'orders-1',
+                size: 'large',
+                settings: { limit: 10 },
+            },
             expect.objectContaining({
                 widgetId: 'customers',
                 uid: expect.stringMatching(/^customers-/),
@@ -30,7 +46,14 @@ describe('DashboardLayoutService', () => {
 
     it('persists the layout under its dedicated user-config key', async () => {
         const upsert = vi.fn().mockResolvedValue(undefined);
-        const layout = [{ uid: 'notes-1', widgetId: 'notes', size: 'medium' as const, settings: {} }];
+        const layout = [
+            {
+                uid: 'notes-1',
+                widgetId: 'notes',
+                size: 'medium' as const,
+                settings: {},
+            },
+        ];
         const service = new DashboardLayoutService({ search: vi.fn(), upsert });
 
         await service.save(layout);

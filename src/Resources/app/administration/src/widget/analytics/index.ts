@@ -8,28 +8,73 @@
  */
 
 import { widgetRegistry } from '../../core/widget-registry';
-import type { DashboardWidget, WidgetSetting } from '../../core/widget-registry';
+import type {
+    DashboardWidget,
+    WidgetSetting,
+} from '../../core/widget-registry';
 
 const { Component } = Shopware;
 
 // Base components.
-Component.register('frosh-analytics-timeseries', () => import('./_base/frosh-analytics-timeseries'));
-Component.register('frosh-analytics-breakdown', () => import('./_base/frosh-analytics-breakdown'));
+Component.register(
+    'frosh-analytics-timeseries',
+    () => import('./_base/frosh-analytics-timeseries')
+);
+Component.register(
+    'frosh-analytics-breakdown',
+    () => import('./_base/frosh-analytics-breakdown')
+);
 
 // Concrete widget components.
 Component.register('frosh-widget-gmv', () => import('./frosh-widget-gmv'));
-Component.register('frosh-widget-total-sales', () => import('./frosh-widget-total-sales'));
-Component.register('frosh-widget-number-of-order', () => import('./frosh-widget-number-of-order'));
-Component.register('frosh-widget-average-order-value', () => import('./frosh-widget-average-order-value'));
-Component.register('frosh-widget-new-customer', () => import('./frosh-widget-new-customer'));
-Component.register('frosh-widget-number-of-customer', () => import('./frosh-widget-number-of-customer'));
-Component.register('frosh-widget-payment-method', () => import('./frosh-widget-payment-method'));
-Component.register('frosh-widget-shipping-method', () => import('./frosh-widget-shipping-method'));
-Component.register('frosh-widget-sales-channel', () => import('./frosh-widget-sales-channel'));
-Component.register('frosh-widget-country', () => import('./frosh-widget-country'));
-Component.register('frosh-widget-best-selling-product', () => import('./frosh-widget-best-selling-product'));
-Component.register('frosh-widget-manufacturer', () => import('./frosh-widget-manufacturer'));
-Component.register('frosh-widget-promotion-code', () => import('./frosh-widget-promotion-code'));
+Component.register(
+    'frosh-widget-total-sales',
+    () => import('./frosh-widget-total-sales')
+);
+Component.register(
+    'frosh-widget-number-of-order',
+    () => import('./frosh-widget-number-of-order')
+);
+Component.register(
+    'frosh-widget-average-order-value',
+    () => import('./frosh-widget-average-order-value')
+);
+Component.register(
+    'frosh-widget-new-customer',
+    () => import('./frosh-widget-new-customer')
+);
+Component.register(
+    'frosh-widget-number-of-customer',
+    () => import('./frosh-widget-number-of-customer')
+);
+Component.register(
+    'frosh-widget-payment-method',
+    () => import('./frosh-widget-payment-method')
+);
+Component.register(
+    'frosh-widget-shipping-method',
+    () => import('./frosh-widget-shipping-method')
+);
+Component.register(
+    'frosh-widget-sales-channel',
+    () => import('./frosh-widget-sales-channel')
+);
+Component.register(
+    'frosh-widget-country',
+    () => import('./frosh-widget-country')
+);
+Component.register(
+    'frosh-widget-best-selling-product',
+    () => import('./frosh-widget-best-selling-product')
+);
+Component.register(
+    'frosh-widget-manufacturer',
+    () => import('./frosh-widget-manufacturer')
+);
+Component.register(
+    'frosh-widget-promotion-code',
+    () => import('./frosh-widget-promotion-code')
+);
 
 const salesChannelSetting: WidgetSetting = {
     name: 'salesChannelId',
@@ -109,7 +154,8 @@ const ANALYTICS_WIDGETS: AnalyticsWidgetDef[] = [
         id: 'frosh-widget-average-order-value',
         component: 'frosh-widget-average-order-value',
         label: 'frosh-admin-dashboard.widget.averageOrderValue.label',
-        description: 'frosh-admin-dashboard.widget.averageOrderValue.description',
+        description:
+            'frosh-admin-dashboard.widget.averageOrderValue.description',
         icon: 'regular-chart-line',
         acl: ['order.viewer'],
     },
@@ -125,7 +171,8 @@ const ANALYTICS_WIDGETS: AnalyticsWidgetDef[] = [
         id: 'frosh-widget-number-of-customer',
         component: 'frosh-widget-number-of-customer',
         label: 'frosh-admin-dashboard.widget.numberOfCustomer.label',
-        description: 'frosh-admin-dashboard.widget.numberOfCustomer.description',
+        description:
+            'frosh-admin-dashboard.widget.numberOfCustomer.description',
         icon: 'regular-users',
         acl: ['customer.viewer'],
     },
@@ -133,7 +180,8 @@ const ANALYTICS_WIDGETS: AnalyticsWidgetDef[] = [
         id: 'frosh-widget-best-selling-product',
         component: 'frosh-widget-best-selling-product',
         label: 'frosh-admin-dashboard.widget.bestSellingProduct.label',
-        description: 'frosh-admin-dashboard.widget.bestSellingProduct.description',
+        description:
+            'frosh-admin-dashboard.widget.bestSellingProduct.description',
         icon: 'regular-products',
         acl: ['order.viewer'],
     },
@@ -173,7 +221,8 @@ const ANALYTICS_WIDGETS: AnalyticsWidgetDef[] = [
         id: 'frosh-widget-sales-channel',
         component: 'frosh-widget-sales-channel',
         label: 'frosh-admin-dashboard.widget.salesChannelSales.label',
-        description: 'frosh-admin-dashboard.widget.salesChannelSales.description',
+        description:
+            'frosh-admin-dashboard.widget.salesChannelSales.description',
         icon: 'regular-storefront',
         acl: ['order.viewer'],
     },

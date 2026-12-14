@@ -34,7 +34,9 @@ export default Shopware.Component.wrapComponentConfig({
 
     computed: {
         title(): string {
-            return this.$tc('frosh-admin-dashboard.settingsModal.title', { widget: this.$tc(this.definition.label) });
+            return this.$tc('frosh-admin-dashboard.settingsModal.title', {
+                widget: this.$tc(this.definition.label),
+            });
         },
     },
 

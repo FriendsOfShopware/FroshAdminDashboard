@@ -18,9 +18,15 @@ export function parseBucketDate(key: string): number {
 }
 
 /** Build sorted series points from histogram buckets via a value extractor. */
-export function bucketsToSeries(buckets: Bucket[], extract: (bucket: Bucket) => number): SeriesPoint[] {
+export function bucketsToSeries(
+    buckets: Bucket[],
+    extract: (bucket: Bucket) => number
+): SeriesPoint[] {
     return buckets
-        .map((bucket) => ({ x: parseBucketDate(bucket.key), y: extract(bucket) }))
+        .map((bucket) => ({
+            x: parseBucketDate(bucket.key),
+            y: extract(bucket),
+        }))
         .sort((a, b) => a.x - b.x);
 }
 

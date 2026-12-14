@@ -1,7 +1,10 @@
 import template from './frosh-widget-average-order-value.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../_common/interval';
-import type { SeriesPoint, TimeseriesResult } from '../_base/frosh-analytics-timeseries';
+import type {
+    SeriesPoint,
+    TimeseriesResult,
+} from '../_base/frosh-analytics-timeseries';
 import { parseBucketDate } from '../_common/series';
 import {
     baseOrderCriteria,
@@ -17,7 +20,9 @@ const { Criteria } = Shopware.Data;
 
 interface CurrencyBucket {
     key: string | number;
-    orderDate?: { buckets: Array<{ key: string; sumAmount?: { sum: number } }> };
+    orderDate?: {
+        buckets: Array<{ key: string; sumAmount?: { sum: number } }>;
+    };
 }
 interface CountBucket {
     key: string;
@@ -47,48 +52,82 @@ export default Shopware.Component.wrapComponentConfig({
             fromDate: Date,
             toDate: Date,
             interval: Interval,
-            salesChannelId: string | null,
+            salesChannelId: string | null
         ): Promise<TimeseriesResult> {
             const criteria = baseOrderCriteria(salesChannelId);
             criteria
                 .addFilter(dateRangeFilter(fromDate, toDate))
                 .addAggregation(
-                    groupedByCurrencyFactorHistogram(interval, Criteria.sum('sumAmount', 'amountTotal'), 'sumGroupedByCurrencyFactor'),
+                    groupedByCurrencyFactorHistogram(
+                        interval,
+                        Criteria.sum('sumAmount', 'amountTotal'),
+                        'sumGroupedByCurrencyFactor'
+                    )
                 )
-                .addAggregation(groupedByDateHistogram(interval, Criteria.count('countAgg', 'id')));
+                .addAggregation(
+                    groupedByDateHistogram(
+                        interval,
+                        Criteria.count('countAgg', 'id')
+                    )
+                );
 
-            const result = await this.repositoryFactory.create('order').search(criteria, Shopware.Context.api);
+            const result = await this.repositoryFactory
+                .create('order')
+                .search(criteria, Shopware.Context.api);
             const aggregations = result?.aggregations ?? {};
 
             const sumByDate: Record<string, number> = {};
             const countByDate: Record<string, number> = {};
 
-            ((aggregations.sumGroupedByCurrencyFactor?.buckets ?? []) as CurrencyBucket[]).forEach((currencyBucket) => {
+            (
+                (aggregations.sumGroupedByCurrencyFactor?.buckets ??
+                    []) as CurrencyBucket[]
+            ).forEach((currencyBucket) => {
                 const factor = parseCurrencyFactor(currencyBucket.key);
                 if (!factor) {
                     return;
                 }
-                (currencyBucket.orderDate?.buckets ?? []).forEach((dateBucket) => {
-                    sumByDate[dateBucket.key] = roundMoney(
-                        (sumByDate[dateBucket.key] ?? 0) + normaliseAmount(dateBucket.sumAmount?.sum ?? 0, factor),
-                    );
-                });
+                (currencyBucket.orderDate?.buckets ?? []).forEach(
+                    (dateBucket) => {
+                        sumByDate[dateBucket.key] = roundMoney(
+                            (sumByDate[dateBucket.key] ?? 0) +
+                                normaliseAmount(
+                                    dateBucket.sumAmount?.sum ?? 0,
+                                    factor
+                                )
+                        );
+                    }
+                );
             });
 
-            ((aggregations.groupedByDate?.buckets ?? []) as CountBucket[]).forEach((bucket) => {
-                countByDate[bucket.key] = (countByDate[bucket.key] ?? 0) + (bucket.countAgg?.count ?? 0);
+            (
+                (aggregations.groupedByDate?.buckets ?? []) as CountBucket[]
+            ).forEach((bucket) => {
+                countByDate[bucket.key] =
+                    (countByDate[bucket.key] ?? 0) +
+                    (bucket.countAgg?.count ?? 0);
             });
 
             const series: SeriesPoint[] = Object.keys(sumByDate)
                 .map((key) => {
                     const count = countByDate[key] ?? 0;
-                    return { x: parseBucketDate(key), y: count === 0 ? 0 : roundMoney(sumByDate[key] / count) };
+                    return {
+                        x: parseBucketDate(key),
+                        y: count === 0 ? 0 : roundMoney(sumByDate[key] / count),
+                    };
                 })
                 .sort((a, b) => a.x - b.x);
 
-            const totalSum = Object.values(sumByDate).reduce((s, v) => s + v, 0);
-            const totalCount = Object.values(countByDate).reduce((s, v) => s + v, 0);
-            const summary = totalCount === 0 ? 0 : roundMoney(totalSum / totalCount);
+            const totalSum = Object.values(sumByDate).reduce(
+                (s, v) => s + v,
+                0
+            );
+            const totalCount = Object.values(countByDate).reduce(
+                (s, v) => s + v,
+                0
+            );
+            const summary =
+                totalCount === 0 ? 0 : roundMoney(totalSum / totalCount);
 
             return { series, summary };
         },

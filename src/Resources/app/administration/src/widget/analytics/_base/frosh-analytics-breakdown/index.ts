@@ -22,7 +22,7 @@ export type BreakdownFetcher = (
     fromDate: Date,
     toDate: Date,
     interval: Interval,
-    salesChannelId: string | null,
+    salesChannelId: string | null
 ) => Promise<BreakdownRow[]>;
 
 /**
@@ -43,13 +43,20 @@ export default Shopware.Component.wrapComponentConfig({
             required: true,
         },
         settings: {
-            type: Object as PropType<{ salesChannelId?: string | null; range?: string }>,
+            type: Object as PropType<{
+                salesChannelId?: string | null;
+                range?: string;
+            }>,
             required: false,
             default: () => ({}),
         },
     },
 
-    data(): { rows: BreakdownRow[]; isLoading: boolean; selectedRange: string } {
+    data(): {
+        rows: BreakdownRow[];
+        isLoading: boolean;
+        selectedRange: string;
+    } {
         return {
             rows: [],
             isLoading: true,
@@ -91,10 +98,17 @@ export default Shopware.Component.wrapComponentConfig({
             }
 
             this.isLoading = true;
-            const { fromDate, toDate, interval } = rangeDates(this.selectedRange);
+            const { fromDate, toDate, interval } = rangeDates(
+                this.selectedRange
+            );
 
             try {
-                this.rows = await this.fetcher(fromDate, toDate, interval, this.salesChannelId);
+                this.rows = await this.fetcher(
+                    fromDate,
+                    toDate,
+                    interval,
+                    this.salesChannelId
+                );
             } catch {
                 this.rows = [];
             } finally {
