@@ -24,6 +24,8 @@
             "rangeLabel": "Zeitraum auswählen",
             "range": {
                 "currentYear": "Aktuelles Jahr",
+                "720Days": "Letzte 720 Tage",
+                "720To360Days": "Vor 720 bis 360 Tagen",
                 "360Days": "Letzte 360 Tage",
                 "180Days": "Letzte 180 Tage",
                 "90Days": "Letzte 90 Tage",
