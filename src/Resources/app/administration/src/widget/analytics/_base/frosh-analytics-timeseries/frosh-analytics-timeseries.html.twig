@@ -2,6 +2,13 @@
 <div class="frosh-analytics-timeseries">
     <div class="frosh-analytics-timeseries__summary">{{ formattedSummary }}</div>
 
+    <frosh-analytics-custom-range
+        v-if="isCustomRange"
+        :from="rangeFrom"
+        :to="rangeTo"
+        @update="onCustomRangeUpdate"
+    />
+
     <sw-chart-card
         class="frosh-analytics-timeseries__chart"
         :available-ranges="availableRanges"

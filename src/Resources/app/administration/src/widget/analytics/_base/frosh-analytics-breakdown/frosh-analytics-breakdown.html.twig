@@ -1,10 +1,19 @@
 {% block frosh_analytics_breakdown %}
 <div class="frosh-analytics-breakdown">
 
+    {% block frosh_analytics_breakdown_custom_range %}
+    <frosh-analytics-custom-range
+        v-if="isCustomRange"
+        :from="rangeFrom"
+        :to="rangeTo"
+        @update="onCustomRangeUpdate"
+    />
+    {% endblock %}
+
     {% block frosh_analytics_breakdown_toolbar %}
     <div class="frosh-analytics-breakdown__toolbar">
         <sw-context-button
-            :menu-width="160"
+            :menu-width="220"
             :aria-label="$tc('frosh-admin-dashboard.analytics.rangeLabel')"
         >
             <template #button>

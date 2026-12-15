@@ -13,7 +13,7 @@ Der aktuelle Funktionsumfang besteht aus:
     *   Neue Kunden und Gesamtkunden im Zeitverlauf
     *   Bestseller-Produkte, Top-Hersteller und Bestellungen nach Land
     *   Zahlungsarten, Versandarten, Umsatz nach Kanal und Top-Aktionscodes
-    *   Jedes Diagramm mit eigenem Zeitraum und Verkaufskanal-Filter
+    *   Jedes Diagramm mit eigenem Zeitraum — Vorgaben oder ein frei wählbares Von-/Bis-Datum — und Verkaufskanal-Filter
 *   Operative Widgets
     *   Neueste Bestellungen und neueste Registrierungen
     *   B2B-Kundengruppenanfragen mit direkter Annahme / Ablehnung

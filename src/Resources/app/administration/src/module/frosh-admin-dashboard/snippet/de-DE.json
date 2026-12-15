@@ -33,8 +33,11 @@
                 "30Days": "Letzte 30 Tage",
                 "14Days": "Letzte 14 Tage",
                 "7Days": "Letzte 7 Tage",
-                "yesterday": "Seit gestern"
-            }
+                "yesterday": "Seit gestern",
+                "custom": "Eigener Zeitraum"
+            },
+            "rangeFrom": "Von",
+            "rangeTo": "Bis"
         },
         "size": {
             "small": "Klein",
