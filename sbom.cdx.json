@@ -1,0 +1,66 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:8bf93561-47a7-44a9-8e6f-0d2ed30264d0",
+  "version": 1,
+  "dependencies": [
+    {
+      "ref": "app:frosh/admin-dashboard@1.3.0",
+      "dependsOn": [
+        "pkg:composer/shopware/core"
+      ]
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-12-18T09:38:22Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "group": "shopware",
+          "name": "shopware-cli",
+          "version": "0.23.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "app:frosh/admin-dashboard@1.3.0",
+      "group": "frosh",
+      "name": "admin-dashboard",
+      "version": "1.3.0",
+      "description": "Replaces the Shopware administration dashboard with a modular, drag-and-drop widget board. The layout is persisted per-user.",
+      "purl": "pkg:composer/frosh/admin-dashboard@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    "manufacturer": {
+      "name": "Frosh",
+      "url": [
+        "https://github.com/FriendsOfShopware"
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/shopware/core",
+      "group": "shopware",
+      "name": "core",
+      "purl": "pkg:composer/shopware/core",
+      "versionRange": "vers:composer/>=6.7.0|<6.8.0",
+      "isExternal": true,
+      "properties": [
+        {
+          "name": "shopware-cli:composer:constraint",
+          "value": "~6.7.0"
+        }
+      ]
+    }
+  ]
+}
