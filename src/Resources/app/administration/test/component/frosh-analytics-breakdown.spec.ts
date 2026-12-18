@@ -52,8 +52,7 @@ describe('frosh-analytics-breakdown', () => {
 
         const preset = options.find(
             (option) =>
-                option.text() ===
-                'frosh-admin-dashboard.analytics.range.30Days'
+                option.text() === 'frosh-admin-dashboard.analytics.range.30Days'
         );
         await preset?.trigger('click');
 

@@ -1,9 +1,6 @@
 import './frosh-analytics-custom-range.scss';
 import template from './frosh-analytics-custom-range.html.twig';
-import {
-    normalizeCustomBounds,
-    parseDateOnly,
-} from '../../_common/ranges';
+import { normalizeCustomBounds, parseDateOnly } from '../../_common/ranges';
 
 /**
  * From / to date fields for the analytics "Custom range" option. Emits a

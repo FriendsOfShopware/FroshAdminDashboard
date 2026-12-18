@@ -129,12 +129,17 @@ export function normalizeCustomBounds(
     return { from, to };
 }
 
-export function readRangeSelection(settings?: {
-    range?: unknown;
-    rangeFrom?: unknown;
-    rangeTo?: unknown;
-} | null): RangeSelection {
-    const bounds = normalizeCustomBounds(settings?.rangeFrom, settings?.rangeTo);
+export function readRangeSelection(
+    settings?: {
+        range?: unknown;
+        rangeFrom?: unknown;
+        rangeTo?: unknown;
+    } | null
+): RangeSelection {
+    const bounds = normalizeCustomBounds(
+        settings?.rangeFrom,
+        settings?.rangeTo
+    );
 
     return {
         selectedRange: resolveRange(settings?.range),
