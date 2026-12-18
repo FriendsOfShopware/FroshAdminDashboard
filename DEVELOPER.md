@@ -13,7 +13,7 @@ own plugin.
 | Widget catalogue | `core/widget-registry.ts` — a singleton registry of available widgets and groups. |
 | Persistence | `core/dashboard-layout.service.ts` — reads/writes the layout via `userConfigService` (`user_config` row, key `frosh-admin-dashboard.layout`). On plugin uninstall (without “keep user data”), these rows are deleted. |
 | Built-in widgets | `widget/` — recent orders, recent registrations, B2B group requests and pending reviews (last N records, filterable by sales channel; group requests has inline accept/decline, pending reviews has inline approve/decline-with-confirmation), quick links, notes, tasks, and 13 analytics widgets under `widget/analytics/` (GMV is a yearly/rolling table; the others sit on the `frosh-analytics-timeseries` / `frosh-analytics-breakdown` base — they fetch via native DAL criteria, no core component extension). Order aggregations skip orders in the order state `cancelled`. GMV is the exception and still counts them, matching Shopware turnover. |
-| Analytics base components | `widget/analytics/_base/` — `frosh-analytics-timeseries` (line/area chart + range picker) and `frosh-analytics-breakdown` (ranked top-N list). Each concrete chart supplies only a `fetcher` with its DAL criteria; helpers live in `widget/analytics/_common/`. |
+| Analytics base components | `widget/analytics/_base/` — `frosh-analytics-timeseries` (line/area chart + range picker) and `frosh-analytics-breakdown` (ranked top-N list). The picker includes the preset windows plus **Custom range**, an inclusive local from/to date stored as `range: "custom"`, `rangeFrom` and `rangeTo` (`YYYY-MM-DD`). Each concrete chart supplies only a `fetcher` with its DAL criteria; helpers live in `widget/analytics/_common/`. |
 
 The stored layout (per user) looks like:
 
@@ -149,6 +149,7 @@ The widget markup is built to be screen-reader friendly:
   `aria-hidden`.
 - The core `sw-chart-card` range `<select>` is labelled at runtime by the
   time-series base component (it has no label prop of its own).
+- The custom-range date fields have visible "From" / "To" labels.
 
 Verified with axe-core: zero violations in view mode. (One borderline
 `color-contrast` warning remains on the core `mt-button--primary` — 4.4:1 vs the

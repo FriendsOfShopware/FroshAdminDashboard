@@ -28,9 +28,18 @@ export function toStorageDateTime(date: Date): string {
     return date.toISOString().slice(0, 19).replace('T', ' ');
 }
 
-/** Date-only (`Y-m-d`) bound for date-only DAL fields. */
+/**
+ * Calendar date (`Y-m-d`) of a local instant, for date-only DAL fields such as
+ * `order.orderDate`. The local calendar date is what an admin picks in the
+ * custom range; the UTC date of that instant can fall on the previous or next
+ * day and would shift the filter.
+ */
 export function toStorageDateOnly(date: Date): string {
-    return date.toISOString().slice(0, 10);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
 }
 
 /** Order-state technical name Shopware uses for a cancelled order. */

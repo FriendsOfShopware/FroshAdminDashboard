@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
     CANCELLED_ORDER_STATE,
     baseOrderCriteria,
+    dateRangeFilter,
     excludeCancelledOrders,
+    toStorageDateOnly,
 } from '../../src/widget/analytics/_common/order-criteria';
 
 interface Filter {
@@ -66,5 +68,19 @@ describe('sales order criteria', () => {
         expect(
             excludesCancelled(criteria, 'order.stateMachineState.technicalName')
         ).toBe(true);
+    });
+
+    it('filters order dates by the local calendar day, not the UTC date', () => {
+        const from = new Date(2026, 2, 1, 0, 0, 0, 0);
+        const to = new Date(2026, 2, 15, 23, 59, 59, 999);
+
+        expect(toStorageDateOnly(from)).toBe('2026-03-01');
+        expect(toStorageDateOnly(to)).toBe('2026-03-15');
+        expect(dateRangeFilter(from, to)).toEqual(
+            Shopware.Data.Criteria.range('orderDate', {
+                gte: '2026-03-01',
+                lte: '2026-03-15',
+            })
+        );
     });
 });

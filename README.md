@@ -19,7 +19,7 @@ your layout is always exactly how you left it.
 
 ## The widgets
 
-**📊 Analytics** — 13 widgets, each with its own time range and sales-channel filter:
+**📊 Analytics** — 13 widgets, each with its own time range (presets or a custom from/to date) and sales-channel filter:
 GMV · Total sales · Number of orders · Average order value · New customers · Total
 customers · Best-selling products · Top manufacturers · Orders by country ·
 Payment methods · Shipping methods · Sales by channel · Top promotion codes.

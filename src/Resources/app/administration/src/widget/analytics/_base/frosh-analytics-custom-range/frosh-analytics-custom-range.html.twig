@@ -1,0 +1,33 @@
+{% block frosh_analytics_custom_range %}
+<div class="frosh-analytics-custom-range">
+    {% block frosh_analytics_custom_range_from %}
+    <label class="frosh-analytics-custom-range__field">
+        <span class="frosh-analytics-custom-range__label">
+            {{ $tc('frosh-admin-dashboard.analytics.rangeFrom') }}
+        </span>
+        <input
+            class="frosh-analytics-custom-range__input"
+            type="date"
+            :value="from"
+            :max="to"
+            @change="onBoundInput('from', $event)"
+        >
+    </label>
+    {% endblock %}
+
+    {% block frosh_analytics_custom_range_to %}
+    <label class="frosh-analytics-custom-range__field">
+        <span class="frosh-analytics-custom-range__label">
+            {{ $tc('frosh-admin-dashboard.analytics.rangeTo') }}
+        </span>
+        <input
+            class="frosh-analytics-custom-range__input"
+            type="date"
+            :value="to"
+            :min="from"
+            @change="onBoundInput('to', $event)"
+        >
+    </label>
+    {% endblock %}
+</div>
+{% endblock %}

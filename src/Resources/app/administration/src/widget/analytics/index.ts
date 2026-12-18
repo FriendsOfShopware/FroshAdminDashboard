@@ -17,6 +17,10 @@ const { Component } = Shopware;
 
 // Base components.
 Component.register(
+    'frosh-analytics-custom-range',
+    () => import('./_base/frosh-analytics-custom-range')
+);
+Component.register(
     'frosh-analytics-timeseries',
     () => import('./_base/frosh-analytics-timeseries')
 );

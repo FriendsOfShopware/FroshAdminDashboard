@@ -2,11 +2,15 @@ import './frosh-analytics-timeseries.scss';
 import template from './frosh-analytics-timeseries.html.twig';
 import type { PropType } from 'vue';
 import type { Interval } from '../../_common/interval';
+import customRange from '../frosh-analytics-custom-range';
 import {
+    CUSTOM_RANGE,
     DEFAULT_RANGE,
     availableRangeLabels,
+    persistedRangeSettings,
     rangeDates,
-    resolveRange,
+    readRangeSelection,
+    selectionFromRange,
 } from '../../_common/ranges';
 
 export interface SeriesPoint {
@@ -34,6 +38,10 @@ export type TimeseriesFetcher = (
  */
 export default Shopware.Component.wrapComponentConfig({
     template,
+
+    components: {
+        'frosh-analytics-custom-range': customRange,
+    },
 
     inject: ['acl'],
 
@@ -63,6 +71,8 @@ export default Shopware.Component.wrapComponentConfig({
             type: Object as PropType<{
                 salesChannelId?: string | null;
                 range?: string;
+                rangeFrom?: string;
+                rangeTo?: string;
             }>,
             required: false,
             default: () => ({}),
@@ -74,6 +84,8 @@ export default Shopware.Component.wrapComponentConfig({
         summary: number;
         isLoading: boolean;
         selectedRange: string;
+        rangeFrom: string;
+        rangeTo: string;
         currentRangeDates: {
             fromDate: Date;
             toDate: Date;
@@ -85,6 +97,8 @@ export default Shopware.Component.wrapComponentConfig({
             summary: 0,
             isLoading: true,
             selectedRange: DEFAULT_RANGE,
+            rangeFrom: '',
+            rangeTo: '',
             currentRangeDates: null,
         };
     },
@@ -92,6 +106,10 @@ export default Shopware.Component.wrapComponentConfig({
     computed: {
         availableRanges(): string[] {
             return availableRangeLabels();
+        },
+
+        isCustomRange(): boolean {
+            return this.selectedRange === CUSTOM_RANGE;
         },
 
         /** sw-chart-card seeds its own select from this index on creation. */
@@ -160,7 +178,7 @@ export default Shopware.Component.wrapComponentConfig({
     },
 
     created() {
-        this.selectedRange = resolveRange(this.settings.range);
+        this.applySelection(readRangeSelection(this.settings));
         void this.load();
     },
 
@@ -225,7 +243,8 @@ export default Shopware.Component.wrapComponentConfig({
 
             this.isLoading = true;
             const { fromDate, toDate, interval } = rangeDates(
-                this.selectedRange
+                this.selectedRange,
+                { from: this.rangeFrom, to: this.rangeTo }
             );
             this.currentRangeDates = { fromDate, toDate, interval };
 
@@ -248,10 +267,43 @@ export default Shopware.Component.wrapComponentConfig({
             }
         },
 
+        applySelection(selection: {
+            selectedRange: string;
+            rangeFrom: string;
+            rangeTo: string;
+        }): void {
+            this.selectedRange = selection.selectedRange;
+            this.rangeFrom = selection.rangeFrom;
+            this.rangeTo = selection.rangeTo;
+        },
+
         onRangeUpdate(range: string): void {
-            this.selectedRange = range;
+            const selection = selectionFromRange(
+                range,
+                this.rangeFrom,
+                this.rangeTo
+            );
+            this.applySelection(selection);
             // Persisted through the grid so the pick survives a reload.
-            this.$emit('update-settings', { range });
+            this.$emit('update-settings', persistedRangeSettings(selection));
+            void this.load();
+        },
+
+        onCustomRangeUpdate(bounds: { from: string; to: string }): void {
+            const selection = selectionFromRange(
+                CUSTOM_RANGE,
+                bounds.from,
+                bounds.to
+            );
+            if (
+                selection.rangeFrom === this.rangeFrom &&
+                selection.rangeTo === this.rangeTo
+            ) {
+                return;
+            }
+
+            this.applySelection(selection);
+            this.$emit('update-settings', persistedRangeSettings(selection));
             void this.load();
         },
     },
