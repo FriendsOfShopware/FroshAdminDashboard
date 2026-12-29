@@ -9,9 +9,12 @@ Playwright tests for the Frosh Admin Dashboard, built on the official
 ```bash
 cd tests
 npm install
-npx playwright install chromium
 cp .env.dist .env   # then edit APP_URL / credentials
 ```
+
+The suite drives [Lightpanda](https://lightpanda.io/) through `playwright-core`
+(`chromium.connectOverCDP`). `@lightpanda/browser` ships the browser binary, so
+there is no Chrome or Playwright Chromium download.
 
 `.env`:
 
@@ -56,7 +59,8 @@ widget labels assume the English admin locale.
    from the `SHOPWARE_CLI_API_URL`, `SHOPWARE_CLI_API_USERNAME` and
    `SHOPWARE_CLI_API_PASSWORD` environment variables — no config file or
    committed credentials needed.
-4. Playwright runs against the container and the HTML report is uploaded.
+4. Playwright runs against the container with Lightpanda (no Chromium install)
+   and the HTML report is uploaded.
 
 You can reproduce this locally: start the demo container, then from the plugin
 root run `SHOPWARE_CLI_API_URL=… SHOPWARE_CLI_API_USERNAME=admin

@@ -45,7 +45,7 @@ export default defineConfig({
 
     projects: [
         {
-            name: 'chromium',
+            name: 'lightpanda',
             use: { ...devices['Desktop Chrome'] },
         },
     ],
