@@ -1,4 +1,4 @@
-import { test, expect } from '@shopware-ag/acceptance-test-suite';
+import { test, expect } from '../fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { DashboardPage } from '../pages/dashboard.page';
 

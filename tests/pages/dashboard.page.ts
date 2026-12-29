@@ -33,6 +33,11 @@ export class DashboardPage {
     }
 
     async goto(): Promise<void> {
+        // Lightpanda reports off-screen nodes from its layout, and Playwright
+        // will not click a target outside the viewport. A tall viewport keeps
+        // the add-widget picker and widget chrome reachable without scrolling.
+        await this.page.setViewportSize({ width: 1440, height: 3000 });
+
         // The suite's AdminPage is already authenticated and on the admin SPA;
         // build an absolute admin URL so we don't double the `/admin` segment.
         const adminUrl = new URL('admin', process.env.APP_URL).href;

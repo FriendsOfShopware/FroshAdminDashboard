@@ -73,10 +73,8 @@ jobs:
       - name: Install test dependencies
         working-directory: tests
         run: npm ci
-
-      - name: Install Playwright browser
-        working-directory: tests
-        run: npx playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
       - name: Run Playwright tests
         working-directory: tests

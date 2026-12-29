@@ -129,7 +129,8 @@ before Vue Test Utils mounts it.
 
 End-to-end Playwright tests live in `tests/` and use the official
 [`@shopware-ag/acceptance-test-suite`](https://www.npmjs.com/package/@shopware-ag/acceptance-test-suite)
-(logged-in `AdminPage` fixture). They cover smoke + widget placement: the grid
+(logged-in `AdminPage` fixture). The runner attaches `playwright-core` to
+Lightpanda over CDP, so CI does not install Chrome. They cover smoke + widget placement: the grid
 replaces the core dashboard and renders without console errors, edit mode and the
 add-widget picker work, and adding/removing a widget persists. A separate
 `e2e/accessibility.spec.ts` runs axe-core (WCAG 2 A/AA) over the grid and fails
